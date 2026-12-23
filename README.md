@@ -58,6 +58,10 @@ Checksums are in `SHA256SUMS.txt` with every release.
 
 Give it a star, so other Go owners find it. Tell one person with a Go in a drawer.
 
+One person makes this. The app is free and nothing in it is locked, but a coffee helps:
+
+<a href="https://buymeacoffee.com/bloombrine"><b>☕ Buy me a coffee</b></a>
+
 ## Which headsets?
 
 Only the Oculus Go. It does not run on a Quest. A Quest version is in the works.
