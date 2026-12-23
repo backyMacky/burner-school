@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Burner School on your Oculus Go</title>
+<meta name="description" content="Five clear steps to put Burner School on an Oculus Go. Free, no account with us, no software to install on most computers.">
+<link rel="icon" href="img/favicon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html"><img src="img/logo.png" alt="Burner School" width="900" height="499"></a>
+<nav><a href="index.html">Home</a><a href="#help">Help</a><a href="support.html">Controls</a></nav></header>
+<main>
+<section class="band"><div class="in split top">
+<div><h1>Put it on your Oculus Go</h1>
+<p class="lead">Five steps. The first two you only ever do once. After that, a new version is one cable and one button.</p>
+<div class="ask"><h2>Have you put apps on this Go from a computer before?</h2>
+<p><a class="button" href="#step-3">Yes, skip to step 3</a> <a class="button light" href="#step-1">No, start at step 1</a></p></div></div>
+<div><h2>Have these ready</h2>
+<ul class="need">
+<li><b>Your Oculus Go and its controller,</b> charged at least halfway</li>
+<li><b>A computer</b> with Chrome or Edge: Windows, Mac, Linux or Chromebook</li>
+<li><b>A micro-USB cable that carries data.</b> The one that came with the Go does. Many phone chargers only charge</li>
+<li><b>A phone with the Meta Horizon app,</b> only for step 1</li>
+</ul></div>
+</div></section>
+
+<section class="band white"><div class="in">
+<ol class="walk">
+
+<li id="step-1"><div class="pic"><svg viewBox="0 0 200 160" role="img" aria-label="A phone with a switch turned on"><rect x="62" y="8" width="76" height="144" rx="12" class="k"/><rect x="69" y="20" width="62" height="118" class="w"/><rect x="77" y="32" width="46" height="8" class="s"/><rect x="77" y="48" width="34" height="6" class="g"/><rect x="77" y="78" width="46" height="24" rx="12" class="t"/><circle cx="111" cy="90" r="9" class="w"/><rect x="77" y="112" width="40" height="6" class="g"/></svg></div>
+<div><h2>Turn on developer mode</h2>
+<p class="when">Once. This is the hardest step, and it is Meta's, not ours.</p>
+<ol class="do">
+<li>On a computer, sign in at <a href="https://developers.meta.com/horizon/manage/">developers.meta.com</a> with the same Meta account your Go uses. Create an "organisation": any name works. Meta asks you to confirm your account with a phone number or a payment card.</li>
+<li>On your phone, open the <b>Meta Horizon</b> app. Turn the Go on and keep it near the phone.</li>
+<li>Tap the headset icon, choose your Go, then <b>Headset settings</b>, then <b>Developer mode</b>. Switch it on.</li>
+<li>Hold the power button on the Go and restart it.</li>
+</ol>
+<p class="ok"><b>It worked if</b> the switch stays on after the restart.</p>
+<details><summary>The app does not find my Go, or gets stuck at "Health and safety"</summary>
+<p>This happens to many Go owners, because Meta no longer looks after the Go. Try these in order:</p>
+<ol><li>Put phone and headset on the same Wi-Fi, turn Bluetooth on, and restart both.</li>
+<li>In the app, remove the Go and add it again.</li>
+<li>Factory reset the Go and pair it once more. <b>This deletes everything on the headset.</b></li></ol>
+<p>Some owners got through with an older Android version of the app. We don't link to one: those files come from strangers, and in November 2026 one owner reported that the older app now refuses to sign in.</p>
+<p>The last resort is <a href="https://developers.meta.com/horizon/blog/unlocking-oculus-go/">Meta's own unlock for the Go</a>. It frees the headset from the phone app, <b>erases it, and cannot be undone</b>. Read Meta's page to the end before you start.</p></details>
+<details><summary>There is no "Developer mode" in the list</summary><p>Your organisation is not finished yet, or it belongs to another Meta account. Check both, then close the phone app completely and open it again.</p></details>
+</div></li>
+
+<li id="step-2"><div class="pic"><svg viewBox="0 0 200 160" role="img" aria-label="A computer window with one file selected"><rect x="20" y="18" width="160" height="104" rx="6" class="k"/><rect x="28" y="26" width="144" height="88" class="w"/><rect x="28" y="26" width="144" height="14" class="t"/><rect x="40" y="52" width="92" height="10" class="g"/><rect x="36" y="68" width="112" height="18" class="s"/><rect x="40" y="72" width="80" height="10" class="k"/><rect x="40" y="94" width="70" height="10" class="g"/><path d="M80 122h40l8 20H72z" class="k"/></svg></div>
+<div><h2>Windows only: add Meta's USB driver</h2>
+<p class="when">Once. On a Mac, Linux or Chromebook, go to step 3.</p>
+<ol class="do">
+<li>Download the <a href="https://developers.meta.com/horizon/downloads/package/oculus-adb-drivers/">Oculus ADB Drivers</a> from Meta.</li>
+<li>Right-click the downloaded file and choose <b>Extract all</b>.</li>
+<li>Open the new folder until you see <b>android_winusb.inf</b>. Right-click it and choose <b>Install</b>. On Windows 11, choose <b>Show more options</b> first.</li>
+<li>Say yes to the questions Windows asks.</li>
+</ol>
+<p class="ok"><b>It worked if</b> Windows says the operation completed successfully.</p>
+</div></li>
+
+<li id="step-3"><div class="pic"><svg viewBox="0 0 200 160" role="img" aria-label="An Oculus Go connected to a laptop with a cable"><path d="M26 58h8M110 58h8" class="line"/><path d="M34 36q38-10 76 0 6 22 0 46-20 8-38 8t-38-8q-6-24 0-46z" class="g2"/><path d="M52 90q20 8 40 0" class="line"/><circle cx="72" cy="46" r="3" class="k"/><path d="M60 98v16q0 26 26 26h26" class="cable"/><rect x="118" y="80" width="68" height="46" rx="4" class="k"/><rect x="124" y="86" width="56" height="34" class="t"/><path d="M108 132h88l-6 12h-76z" class="k"/></svg></div>
+<div><h2>Plug it in and say yes</h2>
+<ol class="do">
+<li>Turn the headset on.</li>
+<li>Connect it to the computer with the cable.</li>
+<li>Close SideQuest, Android Studio and similar programs. Only one program at a time can talk to the headset.</li>
+</ol>
+<p>In step 4 the headset asks <b>"Allow USB debugging?"</b>. You only see it with the headset on. Tick <b>Always allow from this computer</b>, then <b>OK</b>.</p>
+</div></li>
+
+<li id="step-4"><div class="pic"><svg viewBox="0 0 200 160" role="img" aria-label="A spray can with an arrow to a headset"><rect x="18" y="58" width="40" height="84" rx="4" class="k"/><rect x="18" y="80" width="40" height="32" class="c"/><path d="M21 58q17-24 34 0z" class="w2"/><rect x="32" y="30" width="12" height="14" class="k"/><path d="M70 94h26M86 80l14 14-14 14" class="line"/><path d="M116 66q34-9 68 0 6 22 0 42-18 8-34 8t-34-8q-6-20 0-42z" class="g2"/><circle cx="150" cy="75" r="3" class="k"/></svg></div>
+<div><h2>Press Install</h2>
+<div class="panel" id="installer">
+<p id="say" role="status" aria-live="polite">Nothing is sent to us. This page copies the app from the web to your headset.</p>
+<progress id="bar" max="100" value="0" hidden></progress>
+<p class="acts"><button class="button" id="go" type="button">Install on my Oculus Go</button><button class="button light" id="play" type="button" hidden>Open it on the headset</button></p>
+<p id="pick" hidden><label>Choose the file you downloaded (BurnerSchool-Go.apk): <input type="file" id="file" accept=".apk"></label></p>
+<div id="fix"></div>
+</div>
+<p>A small window lists what is plugged in. Choose <b>VR-Headset</b> or <b>Pacific</b>, then <b>Connect</b>. Then put the headset on and answer the question.</p>
+<noscript><p><b>This button needs JavaScript.</b> Use the download below instead.</p></noscript>
+<details id="other"><summary>The button does not work for me: use the download</summary>
+<div class="g3">
+<div><h3>Windows</h3><p><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go-Windows.zip">Download the Windows installer</a>. Unzip it, then double-click <b>Install Burner School</b>. If Windows warns you, choose <b>More info</b>, then <b>Run anyway</b>. It asks before it fetches a small tool from Google.</p></div>
+<div><h3>Mac and Linux</h3><p><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go-Mac-Linux.zip">Download the Mac and Linux installer</a>. Unzip it, open a terminal in that folder and type <code>sh install.sh</code>.</p></div>
+<div><h3>You use SideQuest or adb</h3><p><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk">Download only the app</a>. In SideQuest, use the button that installs an APK file from your computer. With adb: <code>adb install -r BurnerSchool-Go.apk</code></p></div>
+</div></details>
+</div></li>
+
+<li id="step-5"><div class="pic"><img src="img/app-painted.jpg" width="1280" height="640" alt="START painted on a brick wall in the app"></div>
+<div><h2>Open it and paint</h2>
+<ol class="do">
+<li>Unplug the cable and put the headset on.</li>
+<li>Press the <b>Oculus button</b> on the controller, choose <b>Library</b>, then <b>Unknown Sources</b>.</li>
+<li>Open <b>Burner School</b>. The word START is already on the wall.</li>
+<li>Aim at it and pull the trigger.</li>
+</ol>
+<p>"Unknown Sources" only means it did not come from Meta's shop. On a Go with OpenPacific, the app is simply in your library.</p>
+<p><a href="support.html">See all the controls</a></p>
+</div></li>
+</ol>
+</div></section>
+
+<section class="band" id="help"><div class="in">
+<h2>If something goes wrong</h2>
+<details><summary>My headset is not in the little window</summary><p>Wake it with the power button. Try another cable, then another USB port straight on the computer, not a hub. If you still don't see it, the cable probably only charges.</p></details>
+<details><summary>The page says developer mode is off</summary><p>Go back to <a href="#step-1">step 1</a>. The switch sometimes turns itself off, so check the phone app again and restart the headset.</p></details>
+<details><summary>The page says another program is using the headset</summary><p>Close SideQuest, Android Studio, Unity and Meta Quest Developer Hub. If that is not enough, unplug the cable, restart the computer and try again.</p></details>
+<details><summary>I never see "Allow USB debugging?"</summary><p>Put the headset on and look straight ahead: it does not show on the computer. If it is gone, unplug the cable, plug it back in, and press Install again.</p></details>
+<details><summary>It says another copy is already on the headset</summary><p>That copy was made by someone else, so it cannot be updated. Remove it on the headset, then install again. <b>Removing it also deletes the paintings made with it.</b></p></details>
+<details><summary>Can this harm my headset?</summary><p>It adds one app, like a shop does. It does not change the system, and you can remove it at any time.</p></details>
+<h2 class="gap">Update or remove it</h2>
+<div class="g3">
+<div><h3>Update</h3><p>Do steps 3 and 4 again. Your paintings and settings stay.</p></div>
+<div><h3>Remove</h3><p>On the headset, open the library, choose the three dots next to Burner School, then <b>Uninstall</b>. This deletes your paintings too, so copy them first.</p></div>
+<div><h3>Copy your pictures</h3><p>With the cable in, open the headset on your computer like a USB stick: <code>Android/data/com.burnerschool.vr/files/Pictures</code>. On a Mac you need a file transfer app for Android.</p></div>
+</div>
+</div></section>
+</main>
+<footer><p>Free. No adverts, and no account with us. Paint outside only where you have permission.</p><p><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/backyMacky/burner-school">GitHub</a></p><p>Oculus Go, Meta and Meta Horizon are names of Meta. We are not connected to Meta.</p></footer>
+<script src="adb.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

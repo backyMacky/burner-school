@@ -1,0 +1,19 @@
+BURNER SCHOOL FOR OCULUS GO
+
+The easiest way is the Install button on the website, in Chrome or Edge.
+Use this folder if that does not work for you.
+
+WINDOWS
+1. Unzip the whole download.
+2. Plug in the headset and turn it on.
+3. Double-click "Install Burner School". Windows may warn that the file comes
+   from the internet: choose "More info", then "Run anyway".
+4. Follow the lines on the screen.
+
+MAC AND LINUX
+Open a terminal in this folder and type:   sh install.sh
+
+FIRST TIME? The headset needs developer mode, and Windows needs Meta's USB
+driver. Both are steps 1 and 2 of the guide on the website.
+
+Free. No account, no adverts. Paint outside only where you have permission.

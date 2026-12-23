@@ -1,0 +1,25 @@
+name: Something is wrong
+description: Installing or painting did not go as it should.
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Please leave out names, addresses and account details.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it go wrong?
+      options: [Developer mode, USB driver, The Install button, The Windows installer, The Mac or Linux installer, In the app]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what did you see?
+      placeholder: I pressed Install, chose VR-Headset, and then it said...
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Which computer and browser?
+      placeholder: Windows 11, Chrome
