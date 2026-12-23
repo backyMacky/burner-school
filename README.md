@@ -2,10 +2,13 @@
 
 <h3 align="center">Learn graffiti by tracing it. Free for the Oculus Go.</h3>
 
+<h2 align="center"><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk">⬇ Download the APK</a></h2>
+
 <p align="center">
-<a href="https://backymacky.github.io/burner-school/install.html"><b>Install it, step by step</b></a> ·
-<a href="https://backymacky.github.io/burner-school/">Website</a> ·
-<a href="https://github.com/backyMacky/burner-school/releases/latest">Downloads</a>
+55 MB, for the Oculus Go ·
+<a href="https://backymacky.github.io/burner-school/install.html"><b>How to install it, step by step</b></a> ·
+<a href="https://github.com/backyMacky/burner-school/releases/latest">All downloads</a> ·
+<a href="https://backymacky.github.io/burner-school/">Website</a>
 </p>
 
 <img src="site/img/app-painted.jpg" alt="The word START painted on a brick wall in the app">
