@@ -86,7 +86,7 @@ Also: 90 more pieces to trace, undo, timelapse replay, photo cards, a boombox, a
 
 <p align="center"><img src="docs/assets/architecture.svg" alt="The app goes from GitHub to your browser, which checks it and copies it over USB to the headset" width="880"></p>
 
-The Install button is plain code you can read: [adb.js](site/adb.js) talks to the headset, [install.js](site/install.js)
+The Install button is plain code you can read: [adb.js](https://github.com/backyMacky/burner-school/blob/main/site/adb.js) talks to the headset, [install.js](https://github.com/backyMacky/burner-school/blob/main/site/install.js)
 explains what is happening. It uses no library and sends us nothing.
 
 ## Tested, and not tested
@@ -118,8 +118,8 @@ Like it? Give it a star, so other Go owners find it.
 
 | Folder | What it is |
 |---|---|
-| [`site/`](site) | The website and the Install button |
-| [`installers/`](installers) | The Windows, Mac and Linux installers |
+| [`site/`](https://github.com/backyMacky/burner-school/tree/main/site) | The website and the Install button |
+| [`installers/`](https://github.com/backyMacky/burner-school/tree/main/installers) | The Windows, Mac and Linux installers |
 | [`docs/`](docs) | The pictures on this page |
 | [LICENSE.md](LICENSE.md) | Website and installers: MIT. The app: free to use and pass on unchanged; its source is not in here |
 
