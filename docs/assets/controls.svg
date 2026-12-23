@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410" role="img">
+<title>Oculus Go controller: trigger sprays, swiping moves the can and you, pressing the pad opens the menu or changes colour, back undoes, shaking brings the pressure back</title>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#17181c}
+.h{font-size:21px;font-weight:800}.p{font-size:17px}.mid{text-anchor:middle}.end{text-anchor:end}
+.l{fill:none;stroke:#17181c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.card{fill:#ffffff;stroke:#17181c;stroke-width:4}
+.shake{transform-origin:440px 380px;animation:shake 6s ease-in-out infinite}@keyframes shake{0%,86%,100%{transform:none}89%,95%{transform:rotate(-3deg)}92%,98%{transform:rotate(3deg)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="880" height="410" rx="16" fill="#ffc43d"/>
+<g class="shake"><path d="M376 46q-14 6-14 24v34q0 12 14 14z" fill="#2f9e8f" stroke="#17181c" stroke-width="4"/><path d="M440 26c44 0 68 34 68 86 0 40-14 60-18 100l-10 130c-2 26-16 42-40 42s-38-16-40-42l-10-130c-4-40-18-60-18-100 0-52 24-86 68-86z" fill="#17181c"/><circle cx="440" cy="116" r="48" fill="#ffffff"/><circle cx="440" cy="116" r="6" fill="#17181c"/><path d="M440 84v-8m-6 5 6-6 6 6M440 148v8m-6-5 6 6 6-6M408 116h-8m5-6-6 6 6 6M472 116h8m-5-6 6 6-6 6" class="l" style="stroke:#2f9e8f"/><circle cx="440" cy="196" r="14" fill="#ffffff"/><path d="M445 189l-8 7 8 7" class="l"/><circle cx="440" cy="238" r="14" fill="none" stroke="#ffffff" stroke-width="4"/></g>
+<path d="M300 68H376" class="l" style="stroke:#ff5c39"/><text x="288" y="74" class="h end">Trigger</text><text x="288" y="98" class="p end">Hold to spray</text>
+<path d="M300 184H352L404 142" class="l" style="stroke:#ff5c39"/><text x="288" y="190" class="h end">Swipe up or down</text><text x="288" y="214" class="p end">Can closer or further away</text>
+<path d="M300 300H340L412 158" class="l" style="stroke:#ff5c39"/><text x="288" y="306" class="h end">Swipe left or right</text><text x="288" y="330" class="p end">Move along the wall</text>
+<path d="M580 68H528L448 118" class="l" style="stroke:#ff5c39"/><text x="592" y="74" class="h">Press the pad</text><text x="592" y="98" class="p">Quick menu</text>
+<path d="M580 157H520L478 130" class="l" style="stroke:#ff5c39"/><text x="592" y="163" class="h">Press its left or right</text><text x="592" y="187" class="p">Previous or next colour</text>
+<path d="M580 246H520L455 206" class="l" style="stroke:#ff5c39"/><text x="592" y="252" class="h">Back button</text><text x="592" y="276" class="p">Undo. Hold it to leave</text>
+<path d="M580 335H500" class="l" style="stroke:#ff5c39"/><text x="592" y="341" class="h">Shake the controller</text><text x="592" y="365" class="p">Brings the pressure back</text>
+</svg>

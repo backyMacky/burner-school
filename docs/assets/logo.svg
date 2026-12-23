@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img">
+<title>Burner School logo: a spray can with a fan of four colours</title>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#17181c}
+.h{font-size:21px;font-weight:800}.p{font-size:17px}.mid{text-anchor:middle}.end{text-anchor:end}
+.l{fill:none;stroke:#17181c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.card{fill:#ffffff;stroke:#17181c;stroke-width:4}
+
+</style>
+<rect width="96" height="96" rx="20" fill="#ffc43d"/><path d="M48 40L17.2 25.6A34 34 0 0 1 29.7 11.3z" fill="#ff5c39"/><path d="M48 40L29.7 11.3A34 34 0 0 1 48.0 6.0z" fill="#ffffff"/><path d="M48 40L48.0 6.0A34 34 0 0 1 66.3 11.3z" fill="#2f9e8f"/><path d="M48 40L66.3 11.3A34 34 0 0 1 78.8 25.6z" fill="#17181c"/><g transform="translate(34 34) scale(0.78)"><path d="M0 24h36v42a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#17181c"/><path d="M0 38h36v16H0z" fill="#ff5c39"/><path d="M2 24c2-10 8-13 16-13s14 3 16 13z" fill="#ffffff" stroke="#17181c" stroke-width="3"/><path d="M12 1h12v10H12z" fill="#17181c"/></g>
+</svg>

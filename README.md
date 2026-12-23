@@ -1,29 +1,36 @@
-<p align="center"><img src="site/img/logo.png" alt="Burner School" width="320"></p>
+<p align="center"><img src="docs/assets/logo.svg" alt="Burner School logo: a spray can with a fan of four colours" width="96"></p>
 
-<h3 align="center">Learn graffiti by tracing it. Free for the Oculus Go.</h3>
-
-<h2 align="center"><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk">⬇ Download the APK</a></h2>
+<h1 align="center">Burner School</h1>
 
 <p align="center">
-55 MB, for the Oculus Go ·
-<a href="https://backymacky.github.io/burner-school/install.html"><b>How to install it, step by step</b></a> ·
+<img src="docs/readme-assets/price.svg" alt="Price: free" width="94">
+<img src="docs/readme-assets/headset.svg" alt="Headset: Oculus Go" width="148">
+<img src="docs/readme-assets/version.svg" alt="Newest version" width="114">
+<img src="docs/readme-assets/internet.svg" alt="Works offline" width="112">
+<img src="docs/readme-assets/licence.svg" alt="Site and installers: MIT licence" width="170">
+</p>
+
+<p align="center"><b>Learn graffiti by tracing it, on your Oculus Go.</b><br>Start with bubble letters. End with your own burner.</p>
+
+<p align="center"><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk"><img src="docs/assets/download.svg" alt="Download the APK for Oculus Go" width="420"></a></p>
+
+<p align="center">
+<a href="https://backymacky.github.io/burner-school/install.html"><b>Install guide</b></a> ·
+<a href="#controls">Controls</a> ·
+<a href="#what-is-in-it">What is in it</a> ·
+<a href="#tested-and-not-tested">Tested</a> ·
 <a href="https://github.com/backyMacky/burner-school/releases/latest">All downloads</a> ·
 <a href="https://backymacky.github.io/burner-school/">Website</a>
 </p>
 
-<img src="site/img/app-painted.jpg" alt="The word START painted on a brick wall in the app">
+<p align="center"><img src="site/img/app-painted.jpg" alt="The word START painted in coral, teal and yellow on a brick wall, with a spray can in front" width="880"><br><sub>A real picture from the app, version 0.9.0, taken on an Android emulator.</sub></p>
 
-Put the headset on and you stand in front of a wall with the word START in outline. Fill it in.
-Five lessons later you paint a full burner. Then switch the outline off and paint your own.
-
-- **Free.** No price, no adverts, no account with us
-- **Offline.** You only need the internet to install it
-- **5 lessons and 90 more pieces** to trace, 300 stencils
-- **629 colours and 15 caps,** with drips, chrome and glow
-- **30 street walls and 34 trains**
-- Undo, timelapse replay, photo cards and a boombox
+You stand in front of a wall with the word START in outline, and you fill it in. Five lessons later
+you paint a full burner: a big, finished, full-colour piece. Then you switch the outline off and paint your own.
 
 ## Install
+
+<p align="center"><img src="docs/assets/flow.svg" alt="Five steps: developer mode, USB driver, plug in, press Install, paint" width="880"></p>
 
 **You need** an Oculus Go, a computer, and a micro-USB cable that carries data.
 
@@ -33,9 +40,9 @@ Five lessons later you paint a full burner. Then switch the outline off and pain
 4. **Open the [install page](https://backymacky.github.io/burner-school/install.html) in Chrome or Edge and press Install.** Put the headset on and allow USB debugging.
 5. **On the headset,** open Library, then Unknown Sources, then Burner School.
 
-The [full guide](https://backymacky.github.io/burner-school/install.html) has pictures and help for when Meta's app gets stuck, which it often does with a Go.
+Stuck? Meta's app often gets stuck with a Go. The [full guide](https://backymacky.github.io/burner-school/install.html) lists what to try.
 
-### Other ways to install
+<details><summary><b>Other ways to install</b></summary>
 
 | You have | Download | Then |
 |---|---|---|
@@ -43,9 +50,13 @@ The [full guide](https://backymacky.github.io/burner-school/install.html) has pi
 | Mac or Linux | [BurnerSchool-Go-Mac-Linux.zip](https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go-Mac-Linux.zip) | Unzip it and run `sh install.sh` in that folder |
 | SideQuest or adb | [BurnerSchool-Go.apk](https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk) | `adb install -r BurnerSchool-Go.apk` |
 
-Checksums are in `SHA256SUMS.txt` with every release.
+</details>
 
 ## Controls
+
+<p align="center"><img src="docs/assets/controls.svg" alt="The Oculus Go controller with what each button does; the same list is in the table below" width="880"></p>
+
+<details><summary><b>The same as a list</b></summary>
 
 | Do this | And this happens |
 |---|---|
@@ -57,33 +68,62 @@ Checksums are in `SHA256SUMS.txt` with every release.
 | Back button | Undo; hold it to leave |
 | Shake the controller | Bring the pressure back |
 
-## Like it?
+</details>
 
-Give it a star, so other Go owners find it. Tell one person with a Go in a drawer.
+## What is in it
 
-One person makes this. The app is free and nothing in it is locked, but a coffee helps:
+<p align="center"><img src="docs/assets/features.svg" alt="Five lessons, 629 colours and 15 caps, paint that drips, 300 stencils, 34 trains and 30 walls, works offline" width="880"></p>
 
-<a href="https://buymeacoffee.com/bloombrine"><b>☕ Buy me a coffee</b></a>
+Also: 90 more pieces to trace, undo, timelapse replay, photo cards, a boombox, and your own drawings as outlines.
 
-## Which headsets?
+| Lesson 1 | Lesson 2 | Lesson 3 | Lesson 4 | Lesson 5 |
+|---|---|---|---|---|
+| <img src="site/img/lesson-1.jpg" alt="START in bubble letters" width="160"> | <img src="site/img/lesson-2.jpg" alt="BOLD in block letters" width="160"> | <img src="site/img/lesson-3.jpg" alt="FLOW in leaning letters" width="160"> | <img src="site/img/lesson-4.jpg" alt="STYLE in wildstyle" width="160"> | <img src="site/img/lesson-5.jpg" alt="BURNER as a full piece" width="160"> |
 
-Only the Oculus Go. It does not run on a Quest. A Quest version is in the works.
+**Only for the Oculus Go.** It does not run on a Quest. A Quest version is in the works.
 
-## Something is wrong
+## How installing works
 
-[Open an issue](https://github.com/backyMacky/burner-school/issues/new/choose). Say what you did just before and what you saw.
+<p align="center"><img src="docs/assets/architecture.svg" alt="The app goes from GitHub to your browser, which checks it and copies it over USB to the headset" width="880"></p>
 
-Just a question, or a piece to show? Use the [discussions](https://github.com/backyMacky/burner-school/discussions).
+The Install button is plain code you can read: [adb.js](site/adb.js) talks to the headset, [install.js](site/install.js)
+explains what is happening. It uses no library and sends us nothing.
 
-## What is in here
+## Tested, and not tested
+
+| What | Result, 23 December 2026 |
+|---|---|
+| Install button code, Windows installer, shell installer | Each installed the app on an Android 7.1 emulator, the Go's Android version |
+| Install button against a simulated headset | 14 checks passed, such as a pulled cable, a full headset and a wrong device |
+| Install button with a real Oculus Go | **Not tested yet.** [Tell us how it went](https://github.com/backyMacky/burner-school/issues/new/choose) |
+| Shell installer on a real Mac or Linux computer | **Not tested yet** |
+
+## Safe to install?
+
+- It adds one app and changes nothing else. You can remove it like any other app.
+- Every release has checksums in `SHA256SUMS.txt`. The Install button checks the file before it copies it.
+- USB debugging lets a computer control the headset. Choose "Always allow" only on your own computer.
+- Found a security problem? Use [private reporting](https://github.com/backyMacky/burner-school/security/advisories/new), not a public issue.
+
+## Help, or show your work
+
+Something is wrong: [open an issue](https://github.com/backyMacky/burner-school/issues/new/choose) and say what you did just before.
+A question, or a piece to show: use the [discussions](https://github.com/backyMacky/burner-school/discussions).
+
+Like it? Give it a star, so other Go owners find it.
+
+<p align="center"><a href="https://buymeacoffee.com/bloombrine"><img src="docs/assets/coffee.svg" alt="Buy me a coffee" width="420"></a></p>
+
+## What is in this repository
 
 | Folder | What it is |
 |---|---|
-| `site/` | The website and the Install button. No tracking, no libraries |
-| `installers/` | The Windows, Mac and Linux installers |
-| [LICENSE.md](LICENSE.md) | Website and installers: MIT. The app: free to use and pass on unchanged |
+| [`site/`](site) | The website and the Install button |
+| [`installers/`](installers) | The Windows, Mac and Linux installers |
+| [`docs/`](docs) | The pictures on this page |
+| [LICENSE.md](LICENSE.md) | Website and installers: MIT. The app: free to use and pass on unchanged; its source is not in here |
 
 Paint in here as much as you like. Outside, only where you have permission.
 
 <sub>Oculus Go, Quest and Meta are names of Meta. This project is not connected to Meta, or to any
-transport company. Pictures, lesson outlines and many of the walls were made with AI tools.</sub>
+transport company. The drawings, the lesson outlines and many of the walls were made with AI tools.</sub>

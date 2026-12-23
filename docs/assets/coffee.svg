@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 84" width="420" height="84" role="img">
+<title>Buy me a coffee. Only if it made you smile</title>
+<style>
+text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;fill:#17181c}
+.h{font-size:21px;font-weight:800}.p{font-size:17px}.mid{text-anchor:middle}.end{text-anchor:end}
+.l{fill:none;stroke:#17181c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.card{fill:#ffffff;stroke:#17181c;stroke-width:4}
+
+</style>
+<rect x="2" y="2" width="416" height="80" rx="10" fill="#ff5c39" stroke="#17181c" stroke-width="4"/><g transform="translate(46 44)"><path d="M-22-10h34v16a13 13 0 0 1-13 13h-8a13 13 0 0 1-13-13z" fill="#ffffff" stroke="#17181c" stroke-width="4"/><path d="M12-6h5a7 7 0 0 1 0 15h-5M-12-18v-7M0-18v-7" class="l"/></g><text x="92" y="40" style="font-size:25px;font-weight:800">Buy me a coffee</text><text x="92" y="64" class="p">Only if it made you smile</text>
+</svg>
