@@ -4,107 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burner School: free VR graffiti for the Oculus Go</title>
-<meta name="description" content="Learn graffiti by tracing it. Five lessons, 629 colours, street walls and whole trains. Free for the Oculus Go, with an easy install guide.">
+<meta name="description" content="Learn graffiti by tracing it. Paint the wall on this page, then do it in VR. Free for the Oculus Go, with an easy install guide.">
 <meta property="og:title" content="Burner School, free for the Oculus Go">
-<meta property="og:description" content="Learn graffiti by tracing it. Free, offline, no account.">
+<meta property="og:description" content="Learn graffiti by tracing it. Paint the wall on this page, then do it in VR.">
 <meta property="og:image" content="https://backymacky.github.io/burner-school/img/og-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="index.html"><img src="img/logo.png" alt="Burner School" width="900" height="499"></a>
-<nav><a href="#lessons">Lessons</a><a href="install.html">Install</a><a href="https://github.com/backyMacky/burner-school">GitHub</a></nav></header>
+<header class="top-bar"><a href="index.html"><img src="img/logo.png" alt="Burner School" width="900" height="499"></a>
+<nav><a class="wide" href="#lessons">Lessons</a><a class="wide" href="#questions">Questions</a><a class="button" href="install.html">Install it free</a></nav></header>
 <main>
-<section class="hero">
-<img src="img/hero.jpg" width="1920" height="1080" alt="Drawing of a teenager in a coral hoodie spraying a wall: a dotted outline on the left becomes a finished, colourful piece on the right">
-<div class="copy"><h1>Learn graffiti by tracing it</h1><p>A VR spray can for the Oculus Go. Free, offline, no account.</p><p><a class="button" href="install.html">Install it free</a></p><p class="small">Step by step. No experience needed.</p></div>
+<section class="pitch">
+<h1 data-words>Learn graffiti by tracing it</h1>
+<p class="lead">A free VR spray can for your Oculus Go. Try it on this wall first.</p>
+
+<div class="try">
+<canvas id="wall" width="1400" height="594" role="img" aria-label="A brick wall with the word START in outline. Paint it with a mouse or a finger, or press Show me."></canvas>
+<div class="tools" id="wall-tools" hidden>
+<div class="cans" id="wall-cans" role="group" aria-label="Paint colour"></div>
+<label>Cap <select id="wall-caps"><option value="skinny">Skinny</option><option value="soft" selected>Soft</option><option value="fat">Fat</option></select></label>
+<div class="acts"><button type="button" id="wall-show">Show me</button><button type="button" id="wall-undo" disabled>Undo</button><button type="button" id="wall-clean">Clean wall</button></div>
+</div>
+<div class="score"><progress id="wall-meter" max="100" value="0" aria-label="How much of START is filled in"></progress><p id="wall-say" role="status" aria-live="polite">Hold down and drag across the letters.</p></div>
+<div class="won" id="wall-done" hidden><p><b>Now stand in front of it.</b> In the headset the wall is as big as you like.</p><p><a class="button" href="install.html">Install it free</a> <button class="button light" type="button" id="wall-save">Save my picture</button></p></div>
+<noscript><p><img src="img/app-painted.jpg" width="1280" height="640" alt="START painted on a brick wall in the app"></p></noscript>
+</div>
+<p class="facts"><span>Free</span><span>Works offline</span><span>No account</span><span>No adverts</span></p>
 </section>
 
-<section class="band white"><div class="in split">
-<div><h2>That Go in your drawer still has something to teach you</h2>
-<p>Put it on and you stand in front of a brick wall. The word START is already there, in outline. Pick up the can, pull the trigger and fill it in.</p>
-<p>That is the whole idea. You trace good letters until your hand knows them. Then you switch the outline off and paint your own.</p>
-<p>In graffiti, a burner is a big, finished, full-colour piece. By lesson five, that is what you are painting.</p></div>
-<figure><img src="img/app-painted.jpg" width="1280" height="640" loading="lazy" alt="The app: the word START painted in coral, teal and yellow on a brick wall, a can in front"><figcaption>From the app: lesson 1, filled in.</figcaption></figure>
+<section class="band tar"><div class="in split">
+<div data-in><h2>Your Go still works. New apps stopped coming.</h2>
+<p class="lead">Meta closed the Oculus Go shop to new apps in 2020. The headset in your drawer is still fine.</p>
+<p>So here is something new for it. You stand in front of a wall, trace five words, and learn how graffiti letters are built. Then you switch the outline off and paint your own.</p>
+<p><a class="button sun" href="install.html" data-magnet>Put it on my Go</a></p></div>
+<figure data-in><img src="img/app-painted.jpg" width="1280" height="640" loading="lazy" alt="The app: the word START painted in coral, teal and yellow on a brick wall, a can in front"><figcaption>A real picture from the app, not a drawing.</figcaption></figure>
 </div></section>
 
-<section class="band tar" id="lessons"><div class="in">
-<h2>Five lessons, one step harder each time</h2>
-<ol class="lessons">
-<li><img src="img/lesson-1.jpg" width="640" height="360" loading="lazy" alt="START in round letters"><h3>START</h3><p>Fat bubble letters. Learn to fill without running out of the lines.</p></li>
-<li><img src="img/lesson-2.jpg" width="640" height="360" loading="lazy" alt="BOLD in straight blocks"><h3>BOLD</h3><p>Straight blocks with a shadow. Learn where the light comes from.</p></li>
-<li><img src="img/lesson-3.jpg" width="640" height="360" loading="lazy" alt="FLOW in leaning letters"><h3>FLOW</h3><p>Letters that lean into each other, with the first arrows.</p></li>
-<li><img src="img/lesson-4.jpg" width="640" height="360" loading="lazy" alt="STYLE in wildstyle"><h3>STYLE</h3><p>Wildstyle. Letters lock together and get hard to read. That is the point.</p></li>
-<li><img src="img/lesson-5.jpg" width="640" height="360" loading="lazy" alt="BURNER with crown and cloud"><h3>BURNER</h3><p>Crown, cloud, blocks, arrows. Everything you learned, in one piece.</p></li>
+<section class="band white" id="lessons"><div class="in">
+<h2>Five lessons, each one a step harder</h2>
+<ol class="lessons" tabindex="0" aria-label="The five lessons">
+<li data-tilt data-in><img src="img/lesson-1.jpg" width="640" height="360" loading="lazy" alt="START in round letters"><h3>START</h3><p>Fat bubble letters. Fill them without running out of the lines.</p></li>
+<li data-tilt data-in><img src="img/lesson-2.jpg" width="640" height="360" loading="lazy" alt="BOLD in straight blocks"><h3>BOLD</h3><p>Straight blocks with a shadow. Learn where the light comes from.</p></li>
+<li data-tilt data-in><img src="img/lesson-3.jpg" width="640" height="360" loading="lazy" alt="FLOW in leaning letters"><h3>FLOW</h3><p>Letters that lean into each other, with the first arrows.</p></li>
+<li data-tilt data-in><img src="img/lesson-4.jpg" width="640" height="360" loading="lazy" alt="STYLE in wildstyle"><h3>STYLE</h3><p>Letters lock together and get hard to read. That is the point.</p></li>
+<li data-tilt data-in><img src="img/lesson-5.jpg" width="640" height="360" loading="lazy" alt="BURNER in a full piece"><h3>BURNER</h3><p>Crown, cloud, blocks, arrows. Everything, in one piece.</p></li>
 </ol>
-<p>After that there are 90 more pieces to trace: letters, characters, animals and whole productions. You can add your own drawings too.</p>
+<p>Then 90 more pieces to trace: letters, characters, animals. Or add your own drawing.</p>
 </div></section>
 
-<section class="band white"><div class="in">
-<h2>It behaves like paint</h2>
-<div class="three">
-<div><h3>Get close, get sharp</h3><p>Hold the can near for a thin line, further back for a soft cloud. Stay too long and it runs down the wall.</p></div>
-<div><h3>Change the cap</h3><p>Fifteen of them, from a hairline to a fat cap that covers a letter in one go. Two flat ones turn with your wrist.</p></div>
-<div><h3>Shake the can</h3><p>Pressure drops as you spray. Shake the controller, hear the ball rattle, carry on.</p></div>
-<div><h3>Undo</h3><p>The back button takes away your last line. Real walls don't have one.</p></div>
-<div><h3>Cut a stencil</h3><p>300 ready-made stencils, from stars to skulls. Any size, any angle.</p></div>
-<div><h3>Put on a beat</h3><p>Five tapes in the boombox. Or add your own music.</p></div>
-</div>
-<dl class="numbers gap">
-<div><dt>95</dt><dd>pieces to trace, five of them lessons</dd></div>
-<div><dt>629</dt><dd>colours, from matte to chrome and glow</dd></div>
-<div><dt>30</dt><dd>street walls, day and night</dd></div>
-<div><dt>34</dt><dd>trains from around the world</dd></div>
+<section class="paint"><div class="in">
+<h2><span data-count="629">629</span> colours, all with a name</h2></div>
+<div class="belt"><ul><li><i style="background:#f95c45"></i>Dry Chili</li><li><i style="background:#17a2a0"></i>Loud Reef</li><li><i style="background:#e6b128"></i>Warm Butter</li><li><i style="background:#e75097"></i>Morning Peony</li><li><i style="background:#12a5c4"></i>Primary Cyan</li><li><i style="background:#c8714d"></i>Soft Sunset</li><li><i style="background:#7cc03b"></i>Warm Bottle</li><li><i style="background:#8f4bb5"></i>Soft Violet</li><li><i style="background:#5fc5ff"></i>Clear Sky</li><li><i style="background:#c4232b"></i>Corner Red</li><li><i style="background:#7edfe5"></i>Dry Mint</li><li><i style="background:#d9b054"></i>Tunnel Butter</li><li><i style="background:#4f74ce"></i>Faded Navy</li><li><i style="background:#19fd7c"></i>Street Flash</li><li><i style="background:#d76e03"></i>Warm Apricot</li><li><i style="background:#a79af1"></i>Cool Heather</li></ul><ul aria-hidden="true"><li><i style="background:#f95c45"></i>Dry Chili</li><li><i style="background:#17a2a0"></i>Loud Reef</li><li><i style="background:#e6b128"></i>Warm Butter</li><li><i style="background:#e75097"></i>Morning Peony</li><li><i style="background:#12a5c4"></i>Primary Cyan</li><li><i style="background:#c8714d"></i>Soft Sunset</li><li><i style="background:#7cc03b"></i>Warm Bottle</li><li><i style="background:#8f4bb5"></i>Soft Violet</li><li><i style="background:#5fc5ff"></i>Clear Sky</li><li><i style="background:#c4232b"></i>Corner Red</li><li><i style="background:#7edfe5"></i>Dry Mint</li><li><i style="background:#d9b054"></i>Tunnel Butter</li><li><i style="background:#4f74ce"></i>Faded Navy</li><li><i style="background:#19fd7c"></i>Street Flash</li><li><i style="background:#d76e03"></i>Warm Apricot</li><li><i style="background:#a79af1"></i>Cool Heather</li></ul></div>
+<div class="belt"><ul><li><i style="background:#37a192"></i>Street Spruce</li><li><i style="background:#fea6e4"></i>Loud Flamingo</li><li><i style="background:#ddb04a"></i>Mirror Gold</li><li><i style="background:#ba053a"></i>Dry Brick</li><li><i style="background:#a3e8a7"></i>Deep Meadow</li><li><i style="background:#1ea5fa"></i>Loud Ink</li><li><i style="background:#cfca67"></i>Faded Mustard</li><li><i style="background:#590180"></i>Street Aubergine</li><li><i style="background:#e9ab71"></i>Bright Buoy</li><li><i style="background:#108376"></i>Deep Aqua</li><li><i style="background:#feb5e1"></i>Morning Fuchsia</li><li><i style="background:#69ba52"></i>Loud Kiwi</li><li><i style="background:#048ba5"></i>Street Teal</li><li><i style="background:#d63b52"></i>Faded Rust</li><li><i style="background:#75ccff"></i>Loud Marine</li><li><i style="background:#f3e5a5"></i>Street Sunbeam</li></ul><ul aria-hidden="true"><li><i style="background:#37a192"></i>Street Spruce</li><li><i style="background:#fea6e4"></i>Loud Flamingo</li><li><i style="background:#ddb04a"></i>Mirror Gold</li><li><i style="background:#ba053a"></i>Dry Brick</li><li><i style="background:#a3e8a7"></i>Deep Meadow</li><li><i style="background:#1ea5fa"></i>Loud Ink</li><li><i style="background:#cfca67"></i>Faded Mustard</li><li><i style="background:#590180"></i>Street Aubergine</li><li><i style="background:#e9ab71"></i>Bright Buoy</li><li><i style="background:#108376"></i>Deep Aqua</li><li><i style="background:#feb5e1"></i>Morning Fuchsia</li><li><i style="background:#69ba52"></i>Loud Kiwi</li><li><i style="background:#048ba5"></i>Street Teal</li><li><i style="background:#d63b52"></i>Faded Rust</li><li><i style="background:#75ccff"></i>Loud Marine</li><li><i style="background:#f3e5a5"></i>Street Sunbeam</li></ul></div>
+<div class="in"><dl class="numbers">
+<div><dt data-count="15">15</dt><dd>caps, from a hairline to extra fat</dd></div>
+<div><dt data-count="300">300</dt><dd>stencils, any size and angle</dd></div>
+<div><dt data-count="30">30</dt><dd>street walls, day and night</dd></div>
+<div><dt data-count="34">34</dt><dd>trains from around the world</dd></div>
 </dl></div></section>
 
 <section class="band"><div class="in split">
-<img src="img/train.jpg" width="1920" height="1080" loading="lazy" alt="Drawing of the same teenager painting a whole train carriage inside a bright practice studio">
-<div><h2>A whole train, and nobody minds</h2><p>Paint the full side of a carriage. Then replay the piece as a timelapse, up to eight times faster, and keep it in your blackbook.</p><p>Take a photo card of it, with your colours along the edge. Everything stays on your headset.</p></div>
+<img src="img/train.jpg" width="1920" height="1080" loading="lazy" alt="Drawing of a teenager painting a whole train carriage inside a bright practice studio" data-in>
+<div data-in><h2>A whole train, and nobody minds</h2>
+<ul class="ticks"><li>Stay too long and the paint runs</li><li>Undo is one button. Real walls don't have one</li><li>Replay your piece as a timelapse</li><li>Take a photo card for your friends</li><li>Put a beat on the boombox</li></ul></div>
 </div></section>
 
-<section class="band coral"><div class="in">
+<section class="band coral" id="start"><div class="in">
 <h2>From here to your first letter</h2>
 <ol class="short">
-<li><b>Developer mode</b> Turn it on in Meta's phone app. Once.</li>
+<li><b>Developer mode</b> In Meta's phone app. Once.</li>
 <li><b>USB driver</b> Windows only. Once.</li>
-<li><b>Cable</b> Plug the headset into your computer.</li>
-<li><b>Install</b> Press one button on the page.</li>
-<li><b>Paint</b> START is waiting on the wall.</li>
+<li><b>Cable</b> Headset to computer.</li>
+<li><b>Install</b> One button.</li>
+<li><b>Paint</b> START is on the wall.</li>
 </ol>
-<p><a class="button" href="install.html">Open the step-by-step guide</a></p>
-<p>The first step depends on Meta's phone app, and it can be stubborn with a Go. The guide tells you what to try.</p>
+<p><a class="button" href="install.html" data-magnet>Take me through it</a></p>
+<p>The guide shows one step at a time and skips what you don't need. The first step is the fiddly one, because it depends on Meta's app. We tell you what to try when it sulks.</p>
 </div></section>
 
 <section class="band white" id="questions"><div class="in">
-<h2>Questions</h2>
+<h2>Questions people ask</h2>
 <details><summary>Is it really free?</summary><p>Yes. No price, no adverts, nothing to buy inside, no account with us. Meta closed the Go's shop to new apps in 2020, so we give it away here instead.</p></details>
 <details><summary>What do I get if I buy you a coffee?</summary><p>A happy developer. Nothing in the app is locked, so there is nothing extra to unlock.</p></details>
-<details><summary>Which headset do I need?</summary><p>An Oculus Go. This version does not run on a Quest, a phone headset or a PC headset. A Quest version is in the works.</p></details>
+<details><summary>Which headset do I need?</summary><p>An Oculus Go, 32 or 64 GB. This version does not run on a Quest, a phone headset or a PC headset. A Quest version is in the works.</p></details>
 <details><summary>Do I need to be able to draw?</summary><p>No. That is why there is an outline.</p></details>
 <details><summary>Will I be able to use a real can afterwards?</summary><p>You will know the letters, the order and how to plan a piece. A real can still takes practice.</p></details>
-<details><summary>Do I need the internet?</summary><p>Only to install it. After that it works anywhere.</p></details>
+<details><summary>Do I need the internet?</summary><p>Only to install it. The download is 55 MB; keep about 200 MB free. After that it works anywhere.</p></details>
 <details><summary>My controller is broken. Can I still paint?</summary><p>Yes, with a Bluetooth gamepad or keyboard. You aim by looking.</p></details>
 <details><summary>Can I add my own drawings?</summary><p>Yes. Copy a black-on-white picture to <code>Android/data/com.burnerschool.vr/files/Templates</code> on the headset. Then open TEMPLATES and choose MY LOCAL.</p></details>
-<details><summary>Can I paint with friends?</summary><p>Not yet. It is for one person.</p></details>
-<details><summary>How much space does it take?</summary><p>The download is 55 MB. Keep about 200 MB free, so it can unpack and save your walls.</p></details>
 <details><summary>Is it open source?</summary><p>The website and the installers are, under the MIT licence. The app itself is free to use and to pass on unchanged.</p></details>
 <details><summary>Did you use AI?</summary><p>Yes, for the pictures on this site, the lesson outlines and many of the walls and stations in the app. Nothing is generated while you paint.</p></details>
 </div></section>
 
-<section class="band"><div class="in split">
-<div><h2>All of it is on GitHub</h2><p>Downloads, the installers, every version and what changed. If something breaks, open an issue and tell us what you did just before.</p><p><a class="button" href="https://github.com/backyMacky/burner-school">Open GitHub</a> <a class="button light" href="https://github.com/backyMacky/burner-school/releases/latest">All downloads</a></p></div>
-<img src="img/night.jpg" width="1920" height="1080" loading="lazy" alt="Drawing of a glowing piece on a dark wall">
-</div></section>
-
-<section class="band coral" id="help-out"><div class="in">
+<section class="band" id="help-out"><div class="in">
 <h2>Like it? Help it along</h2>
 <div class="three">
-<div><h3>Buy me a coffee</h3><p>One person makes this. The app stays the same whether you pay or not.</p><p><a class="button coffee" href="https://buymeacoffee.com/bloombrine"><svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11h17v9a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M23 13h2a4 4 0 0 1 0 8h-2M11 7V4M16 7V4"/></svg>Buy me a coffee</a></p></div>
-<div><h3>Give it a star</h3><p>It costs nothing, and it helps other Go owners find the project on GitHub.</p><p><a class="button light" href="https://github.com/backyMacky/burner-school">Star it on GitHub</a></p></div>
-<div><h3>Tell one person</h3><p>Someone you know has a Go in a drawer. Send them the install guide.</p><p><a class="button light" href="install.html">Open the guide</a></p></div>
+<div class="card" data-tilt><h3>Buy me a coffee</h3><p>One person makes this. The app stays the same whether you pay or not.</p><p><a class="button coffee" href="https://buymeacoffee.com/bloombrine"><svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11h17v9a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M23 13h2a4 4 0 0 1 0 8h-2M11 7V4M16 7V4"/></svg>Buy me a coffee</a></p></div>
+<div class="card" data-tilt><h3>Give it a star</h3><p>It costs nothing, and it helps other Go owners find it.</p><p><a class="button light" href="https://github.com/backyMacky/burner-school">Star it on GitHub</a></p></div>
+<div class="card" data-tilt><h3>Something broke?</h3><p>Tell us what you did and what you saw.</p><p><a class="button light" href="https://github.com/backyMacky/burner-school/issues/new/choose">Report a problem</a></p></div>
 </div></div></section>
 </main>
-<footer><p>Paint in here as much as you like. Outside, only where you have permission.</p><p><a href="install.html">Install</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/backyMacky/burner-school">GitHub</a> · <a href="https://buymeacoffee.com/bloombrine">Buy me a coffee</a></p><p>The yellow pictures are illustrations. Oculus Go, Quest and Meta are names of Meta. We are not connected to Meta, or to any transport company.</p></footer>
+<footer><p>Paint in here as much as you like. Outside, only where you have permission.</p><p><a href="install.html">Install</a> · <a href="support.html">Controls and help</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/backyMacky/burner-school">GitHub</a> · <a href="https://github.com/backyMacky/burner-school/releases/latest">All downloads</a> · <a href="https://buymeacoffee.com/bloombrine">Buy me a coffee</a></p><p>The yellow pictures are drawings. Oculus Go, Quest and Meta are names of Meta. We are not connected to Meta, or to any transport company.</p></footer>
+<script src="effects.js"></script>
+<script src="wall.js"></script>
 </body>
 </html>

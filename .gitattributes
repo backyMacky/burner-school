@@ -4,3 +4,4 @@
 *.txt eol=crlf
 *.jpg binary
 *.png binary
+*.webp binary
