@@ -110,6 +110,7 @@
       });
       show("Done. Burner School is on your Oculus Go.", 1);
       play.hidden = false;
+      if (byId("thanks")) { byId("thanks").hidden = false; }
       go.textContent = "Install again";
     } catch (error) { explain(error); }
     finally { go.disabled = false; }

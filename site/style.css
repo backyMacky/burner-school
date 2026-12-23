@@ -40,6 +40,7 @@ footer { background: var(--tar); color: #fff; padding: 36px max(5vw, 18px); font
 .button.light:hover { background: var(--tar); color: #fff; }
 .button:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .button:disabled { opacity: .5; cursor: default; }
+.cup { width: 26px; height: 26px; vertical-align: -6px; margin-right: 9px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .small { font-size: 16px; }
 .lead { font-size: 21px; }
 .gap { margin-top: 44px; }

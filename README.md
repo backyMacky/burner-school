@@ -54,6 +54,10 @@ Checksums are in `SHA256SUMS.txt` with every release.
 | Back button | Undo; hold it to leave |
 | Shake the controller | Bring the pressure back |
 
+## Like it?
+
+Give it a star, so other Go owners find it. Tell one person with a Go in a drawer.
+
 ## Which headsets?
 
 Only the Oculus Go. It does not run on a Quest. A Quest version is in the works.
@@ -61,6 +65,8 @@ Only the Oculus Go. It does not run on a Quest. A Quest version is in the works.
 ## Something is wrong
 
 [Open an issue](https://github.com/backyMacky/burner-school/issues/new/choose). Say what you did just before and what you saw.
+
+Just a question, or a piece to show? Use the [discussions](https://github.com/backyMacky/burner-school/discussions).
 
 ## What is in here
 
