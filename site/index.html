@@ -10,49 +10,57 @@
 <meta property="og:image" content="https://backymacky.github.io/burner-school/img/og-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon-180.png">
-<link rel="stylesheet" href="style.css?v=a9b85833">
+<link rel="stylesheet" href="style.css?v=748fa7c0">
 </head>
 <body>
 <header class="top-bar"><a href="index.html"><img src="img/logo.png" alt="Burner School" width="900" height="499"></a>
-<nav><a class="wide" href="#lessons">Lessons</a><a class="wide" href="#questions">Questions</a><a class="button" href="install.html">Install it free</a></nav></header>
+<nav><a class="wide" href="#lessons">Lessons</a><a class="wide" href="#try">Try it</a><a class="wide" href="#questions">Questions</a><a class="button" href="install.html">Install it free</a></nav></header>
 <main>
-<section class="pitch">
-<h1 data-words>Learn graffiti by tracing it</h1>
-<p class="lead">A free VR spray can for your Oculus Go. Try it on this wall first.</p>
-
-<div class="try">
-<canvas id="wall" width="1400" height="594" role="img" aria-label="A brick wall with the word START in outline. Paint it with a mouse or a finger, or press Show me."></canvas>
-<div class="tools" id="wall-tools" hidden>
-<div class="cans" id="wall-cans" role="group" aria-label="Paint colour"></div>
-<label>Cap <select id="wall-caps"><option value="skinny">Skinny</option><option value="soft" selected>Soft</option><option value="fat">Fat</option></select></label>
-<div class="acts"><button type="button" id="wall-show">Show me</button><button type="button" id="wall-undo" disabled>Undo</button><button type="button" id="wall-clean">Clean wall</button></div>
-</div>
-<div class="score"><progress id="wall-meter" max="100" value="0" aria-label="How much of START is filled in"></progress><p id="wall-say" role="status" aria-live="polite">Hold down and drag across the letters.</p></div>
-<div class="won" id="wall-done" hidden><p><b>Now stand in front of it.</b> In the headset the wall is as big as you like.</p><p><a class="button" href="install.html">Install it free</a> <button class="button light" type="button" id="wall-save">Save my picture</button></p></div>
-<noscript><p><img src="img/app-painted.jpg" width="1280" height="640" alt="START painted on a brick wall in the app"></p></noscript>
-</div>
-<p class="facts"><span>Free</span><span>Works offline</span><span>No account</span><span>No adverts</span></p>
+<section class="hero" id="hero">
+<img src="img/hero.jpg" width="1920" height="1080" alt="Drawing of a teenager in a coral hoodie spraying a wall: a dotted outline on the left becomes a finished, colourful piece on the right">
+<canvas id="hero-paint" aria-hidden="true"></canvas>
+<div class="copy"><h1 data-words>Learn graffiti by tracing it</h1>
+<p class="lead">A free VR spray can for your Oculus Go.</p>
+<p class="acts-row"><span class="ring"><a class="button" href="install.html" data-magnet>Install it free</a></span> <a class="later" href="#try">or try lesson 1 here</a></p>
+<p class="facts"><span>Works offline</span><span>No account</span><span>No adverts</span></p></div>
 </section>
+
+<div class="lane" id="lane"><p><span>Trace it</span><i></i><span class="hollow">Fill it in</span><i></i><span>Lose the lines</span><i></i><span class="hollow">Paint your own</span><i></i></p></div>
+
+<section class="band white" id="lessons"><div class="in">
+<h2>Five lessons, from outline to burner</h2>
+<div class="learn">
+<div class="stage" id="stage"><div class="frame"><img id="stage-line" src="img/lesson-1-line.webp" width="1100" height="557" alt="START as an outline to trace"><img id="stage-paint" src="img/lesson-1-paint.webp" width="1100" height="557" alt=""><span class="edge" aria-hidden="true"></span><input type="range" id="stage-slide" min="0" max="100" value="100" step="0.5" aria-label="Drag to paint the lesson" hidden></div>
+<p class="small">Drag across it. Left is painted, right is what you trace.</p></div>
+<ol class="tabs" id="stage-tabs">
+<li><button type="button" data-word="START" aria-pressed="true"><b>1. Fat bubble letters</b><span>Fill them without running out of the lines.</span></button></li>
+<li><button type="button" data-word="BOLD" aria-pressed="false"><b>2. Straight blocks</b><span>Every edge gets a shadow. Learn where the light comes from.</span></button></li>
+<li><button type="button" data-word="FLOW" aria-pressed="false"><b>3. Leaning letters</b><span>They lean into each other, with the first arrows.</span></button></li>
+<li><button type="button" data-word="STYLE" aria-pressed="false"><b>4. Wildstyle</b><span>Letters lock together and get hard to read. That is the point.</span></button></li>
+<li><button type="button" data-word="BURNER" aria-pressed="false"><b>5. The full piece</b><span>Crown, cloud, blocks, arrows. Everything at once.</span></button></li>
+</ol></div>
+<p>After that there are 90 more pieces to trace, and you can add your own drawing.</p>
+</div></section>
 
 <section class="band tar"><div class="in split">
 <div data-in><h2>Your Go still works. New apps stopped coming.</h2>
 <p class="lead">Meta closed the Oculus Go shop to new apps in 2020. The headset in your drawer is still fine.</p>
 <p>So here is something new for it. You stand in front of a wall, trace five words, and learn how graffiti letters are built. Then you switch the outline off and paint your own.</p>
 <p><a class="button sun" href="install.html" data-magnet>Put it on my Go</a></p></div>
-<figure data-in><img src="img/app-painted.jpg" width="1280" height="640" loading="lazy" alt="The app: the word START painted in coral, teal and yellow on a brick wall, a can in front"><figcaption>A real picture from the app, not a drawing.</figcaption></figure>
+<figure data-in data-tilt class="photo"><img src="img/app-painted.jpg" width="1280" height="640" loading="lazy" alt="The app: the word START painted in coral, teal and yellow on a brick wall, a can in front"><figcaption>A real picture from the app, not a drawing.</figcaption></figure>
 </div></section>
 
-<section class="band white" id="lessons"><div class="in">
-<h2>Five lessons, each one a step harder</h2>
-<ol class="lessons" tabindex="0" aria-label="The five lessons">
-<li data-tilt data-in><img src="img/lesson-1.jpg" width="640" height="360" loading="lazy" alt="START in round letters"><h3>START</h3><p>Fat bubble letters. Fill them without running out of the lines.</p></li>
-<li data-tilt data-in><img src="img/lesson-2.jpg" width="640" height="360" loading="lazy" alt="BOLD in straight blocks"><h3>BOLD</h3><p>Straight blocks with a shadow. Learn where the light comes from.</p></li>
-<li data-tilt data-in><img src="img/lesson-3.jpg" width="640" height="360" loading="lazy" alt="FLOW in leaning letters"><h3>FLOW</h3><p>Letters that lean into each other, with the first arrows.</p></li>
-<li data-tilt data-in><img src="img/lesson-4.jpg" width="640" height="360" loading="lazy" alt="STYLE in wildstyle"><h3>STYLE</h3><p>Letters lock together and get hard to read. That is the point.</p></li>
-<li data-tilt data-in><img src="img/lesson-5.jpg" width="640" height="360" loading="lazy" alt="BURNER in a full piece"><h3>BURNER</h3><p>Crown, cloud, blocks, arrows. Everything, in one piece.</p></li>
-</ol>
-<p>Then 90 more pieces to trace: letters, characters, animals. Or add your own drawing.</p>
-</div></section>
+<section class="band"><div class="in">
+<h2>It behaves like paint. Play with it</h2>
+<div class="tiles">
+<article class="tile two" data-in><canvas id="cap-line" aria-hidden="true"></canvas><div class="say"><h3>Change the cap: <span id="cap-name">Soft Fat</span></h3><input type="range" id="cap-slide" min="0" max="5" value="3" aria-label="Cap"><p>Six of the fifteen caps. Hairline to extra fat.</p></div></article>
+<article class="tile" data-in><svg class="runs" viewBox="0 0 300 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><rect x="44" y="-40" width="14" height="140" rx="7"/><rect x="118" y="-40" width="18" height="150" rx="9"/><rect x="196" y="-40" width="12" height="135" rx="6"/><rect x="250" y="-40" width="16" height="145" rx="8"/><path d="M0 0h300v56q-20 14-46 6-30-9-58 4-36 14-70 0-30-10-62 2-34 10-64-8z" fill="#2f9e8f"/></svg><div class="say"><h3>Stay too long and it runs</h3><p>Then make the drip part of the piece.</p></div></article>
+<article class="tile" data-in><svg class="mark" id="undo-mark" viewBox="0 0 300 170" aria-hidden="true"><path class="under" d="M40 120C60 30 90 30 96 80s30 60 48 0 42-56 52-8 30 50 62 10"/><path class="over" pathLength="1" d="M34 60L262 132"/></svg><div class="say"><h3>Undo your last line</h3><p>Real walls don't have this.</p><button type="button" class="button light" id="undo-play">Undo</button></div></article>
+<article class="tile two train" data-in><img src="img/train.jpg" width="1920" height="1080" loading="lazy" alt="Drawing of a teenager painting a whole train carriage"><div class="say"><h3>A whole train, and nobody minds</h3><p>34 of them, from around the world. Replay your piece as a timelapse afterwards.</p></div></article>
+<article class="tile" data-in><div class="cut" id="cut-field" aria-hidden="true"></div><div class="say"><h3>300 stencils</h3><p>Any size, any angle.</p><button type="button" class="button light" id="cut-play">Spray one</button></div></article>
+<article class="tile" data-in><div class="bars" id="beat-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="say"><h3>Paint to a beat</h3><p>Five tapes on the boombox, or your own music. This one is just for the page.</p><button type="button" class="button light" id="beat-play">Play a beat</button></div></article>
+<article class="tile card-tile" data-in><div class="polar" aria-hidden="true"><img src="img/app-painted.jpg" width="1280" height="640" loading="lazy" alt=""><span><i></i><i></i><i></i><i></i></span></div><div class="say"><h3>Take a photo card</h3><p>With your colours along the edge.</p></div></article>
+</div></div></section>
 
 <section class="paint"><div class="in">
 <h2><span data-count="629">629</span> colours, all with a name</h2></div>
@@ -65,22 +73,32 @@
 <div><dt data-count="34">34</dt><dd>trains from around the world</dd></div>
 </dl></div></section>
 
-<section class="band"><div class="in split">
-<img src="img/train.jpg" width="1920" height="1080" loading="lazy" alt="Drawing of a teenager painting a whole train carriage inside a bright practice studio" data-in>
-<div data-in><h2>A whole train, and nobody minds</h2>
-<ul class="ticks"><li>Stay too long and the paint runs</li><li>Undo is one button. Real walls don't have one</li><li>Replay your piece as a timelapse</li><li>Take a photo card for your friends</li><li>Put a beat on the boombox</li></ul></div>
+<section class="band try-band" id="try"><div class="in">
+<h2>Go on, try lesson 1</h2>
+<p class="lead">Hold down and drag. In the headset you do this standing in front of the wall.</p>
+<div class="try">
+<canvas id="wall" width="1400" height="594" role="img" aria-label="A brick wall with the word START in outline. Paint it with a mouse or a finger, or press Show me."></canvas>
+<div class="tools" id="wall-tools" hidden>
+<div class="cans" id="wall-cans" role="group" aria-label="Paint colour"></div>
+<label>Cap <select id="wall-caps"><option value="skinny">Skinny</option><option value="soft" selected>Soft</option><option value="fat">Fat</option></select></label>
+<div class="acts"><button type="button" id="wall-show">Show me</button><button type="button" id="wall-undo" disabled>Undo</button><button type="button" id="wall-clean">Clean wall</button></div>
+</div>
+<div class="score"><progress id="wall-meter" max="100" value="0" aria-label="How much of START is filled in"></progress><p id="wall-say" role="status" aria-live="polite">Hold down and drag across the letters.</p></div>
+<div class="won" id="wall-done" hidden><p><b>Now stand in front of it.</b> In the headset the wall is as big as you like.</p><p><a class="button" href="install.html">Install it free</a> <button class="button light" type="button" id="wall-save">Save my picture</button></p></div>
+<noscript><p><img src="img/app-painted.jpg" width="1280" height="640" alt="START painted on a brick wall in the app"></p></noscript>
+</div>
 </div></section>
 
 <section class="band coral" id="start"><div class="in">
 <h2>From here to your first letter</h2>
-<ol class="short">
-<li><b>Developer mode</b> In Meta's phone app. Once.</li>
-<li><b>USB driver</b> Windows only. Once.</li>
-<li><b>Cable</b> Headset to computer.</li>
-<li><b>Install</b> One button.</li>
-<li><b>Paint</b> START is on the wall.</li>
+<ol class="track" data-in>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="6" width="30" height="52" rx="6" class="k"/><rect x="21" y="14" width="22" height="35" class="w"/><rect x="24" y="25" width="16" height="10" rx="5" class="t"/><circle cx="35" cy="30" r="3.5" class="w"/></svg><b>Developer mode</b><span>In Meta's phone app. Once.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="36" rx="4" class="k"/><rect x="9" y="15" width="46" height="26" class="t"/><path d="M19 54h26" class="l"/></svg><b>USB driver</b><span>Windows only. Once.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M2 32h26" class="l c"/><rect x="26" y="20" width="20" height="24" rx="3" class="k"/><path d="M46 26h12v12H46z" class="wl"/></svg><b>Cable</b><span>Headset to computer.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="16" width="60" height="32" rx="6" class="cl"/><path d="M32 23v15m-7-6 7 7 7-7" class="l"/></svg><b>Install</b><span>One button.</span></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 26h24v32a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z" class="k"/><path d="M20 36h24v12H20z" class="cf"/><path d="M21 26c1-8 6-10 11-10s10 2 11 10z" class="wl"/><path d="M28 6h8v9h-8z" class="k"/></svg><b>Paint</b><span>START is on the wall.</span></li>
 </ol>
-<p><a class="button" href="install.html" data-magnet>Take me through it</a></p>
+<p><span class="ring"><a class="button" href="install.html" data-magnet>Take me through it</a></span></p>
 <p>The guide shows one step at a time and skips what you don't need. The first step is the fiddly one, because it depends on Meta's app. We tell you what to try when it sulks.</p>
 </div></section>
 
@@ -108,6 +126,7 @@
 </main>
 <footer><p>Paint in here as much as you like. Outside, only where you have permission.</p><p><a href="install.html">Install</a> · <a href="support.html">Controls and help</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/backyMacky/burner-school">GitHub</a> · <a href="https://github.com/backyMacky/burner-school/releases/latest">All downloads</a> · <a href="https://buymeacoffee.com/bloombrine">Buy me a coffee</a></p><p>The yellow pictures are drawings. Oculus Go, Quest and Meta are names of Meta. We are not connected to Meta, or to any transport company.</p></footer>
 <script src="effects.js?v=69a72ebb"></script>
+<script src="elements.js?v=47e8bf72"></script>
 <script src="wall.js?v=93257817"></script>
 </body>
 </html>
