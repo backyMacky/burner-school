@@ -91,7 +91,8 @@
     meter.value = part;
     if (part >= 85) {
       say.textContent = "START, filled in. That was lesson 1.";
-      if (!celebrated) { celebrated = true; done.hidden = false; if (window.BurnerEffects) { window.BurnerEffects.party(wall); } }
+      done.hidden = false;
+      if (!celebrated) { celebrated = true; if (window.BurnerEffects) { window.BurnerEffects.party(wall); } }
     } else if (part >= 3) {
       done.hidden = true;
       say.textContent = part + "% filled in." + (part > 55 ? " Nearly there." : " Keep going.");
