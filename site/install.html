@@ -113,7 +113,7 @@
 <h2>If something goes wrong</h2>
 <details><summary>My headset is not in the little window</summary><p>Wake it with the power button. Try another cable, then another USB port straight on the computer, not a hub. If you still don't see it, the cable probably only charges.</p></details>
 <details><summary>The page says developer mode is off</summary><p>Go back to <a href="#step-1">step 1</a>. The switch sometimes turns itself off, so check the phone app again and restart the headset.</p></details>
-<details><summary>The page says another program is using the headset</summary><p>Close SideQuest, Android Studio, Unity and Meta Quest Developer Hub. If that is not enough, unplug the cable, restart the computer and try again.</p></details>
+<details><summary>The page says another program is using the headset</summary><p>Usually this is <b>adb</b>. SideQuest and developer tools start it, and it stays on when you close them. Pulling the cable does not help. You can:</p><ul><li><b>use the <a href="#other">download</a></b>, which works together with adb,</li><li>or restart the computer and press Install before you open other tools,</li><li>or, if you know adb, run <code>adb kill-server</code> and press Install right after.</li></ul></details>
 <details><summary>I never see "Allow USB debugging?"</summary><p>Put the headset on and look straight ahead: it does not show on the computer. If it is gone, unplug the cable, plug it back in, and press Install again.</p></details>
 <details><summary>It says another copy is already on the headset</summary><p>That copy was made by someone else, so it cannot be updated. Remove it on the headset, then install again. <b>Removing it also deletes the paintings made with it.</b></p></details>
 <details><summary>Can this harm my headset?</summary><p>It adds one app, like a shop does. It does not change the system, and you can remove it at any time.</p></details>
@@ -127,7 +127,7 @@
 </main>
 <footer><p>Free. No adverts, and no account with us. Paint outside only where you have permission.</p><p><a href="index.html">Home</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/backyMacky/burner-school">GitHub</a></p><p>Oculus Go, Meta and Meta Horizon are names of Meta. We are not connected to Meta.</p></footer>
 <script src="adb.js?v=28411700"></script>
-<script src="install.js?v=b90ba6c7"></script>
+<script src="install.js?v=780bee0c"></script>
 <script src="guide.js?v=09a843df"></script>
 </body>
 </html>

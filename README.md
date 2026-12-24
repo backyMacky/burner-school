@@ -23,7 +23,7 @@
 <a href="https://backymacky.github.io/burner-school/">Website</a>
 </p>
 
-<p align="center"><img src="site/img/app-painted.jpg" alt="The word START painted in coral, teal and yellow on a brick wall, with a spray can in front" width="880"><br><sub>A real picture from the app, version 0.9.0, taken on an Android emulator.</sub></p>
+<p align="center"><img src="site/img/app-painted.jpg" alt="The word START painted in coral, teal and yellow on a brick wall, with a spray can in front" width="880"><br><sub>A real picture from the app, taken on an Android emulator.</sub></p>
 
 You stand in front of a wall with the word START in outline, and you fill it in. Five lessons later
 you paint a full burner: a big, finished, full-colour piece. Then you switch the outline off and paint your own.
@@ -91,11 +91,13 @@ explains what is happening. It uses no library and sends us nothing.
 
 ## Tested, and not tested
 
-| What | Result, 23 December 2026 |
+| What | Result, 24 December 2026 |
 |---|---|
 | Install button code, Windows installer, shell installer | Each installed the app on an Android 7.1 emulator, the Go's Android version |
 | Install button against a simulated headset | 14 checks passed, such as a pulled cable, a full headset and a wrong device |
-| Install button with a real Oculus Go | **Not tested yet.** [Tell us how it went](https://github.com/backyMacky/burner-school/issues/new/choose) |
+| The app on a real Oculus Go | Installed in 9 seconds with the code of the Install button, sent through adb. Runs at 72 frames per second |
+| Starting it on a real Oculus Go | 102 cold starts in a row without a problem. Version 0.9.0 stayed black in 2 of 34, so please update |
+| Pressing Install in Chrome with a real Oculus Go | Finds and opens the headset. It then stopped, as it should, because adb was using the headset. **A complete run is still to do.** [Tell us how it went](https://github.com/backyMacky/burner-school/issues/new/choose) |
 | Shell installer on a real Mac or Linux computer | **Not tested yet** |
 
 ## Safe to install?

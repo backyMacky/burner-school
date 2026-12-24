@@ -10,7 +10,7 @@
   var HELP = {
     "no-developer-mode": ["Your headset is plugged in, but developer mode is off.", "Switch it on in the phone app, restart the headset and try again.", "#step-1", "Show me step 1"],
     "cannot-open": ["The computer sees your headset but may not open it.", "On Windows this usually means Meta's USB driver is missing. Install it, unplug the cable, plug it back in and try again. On Linux your user needs USB access for Android devices.", "#step-2", "Show me step 2"],
-    "busy": ["Another program is using your headset.", "Close SideQuest, Android Studio and similar programs, unplug the cable, plug it back in and try again.", "#help", "More help"],
+    "busy": ["Another program on this computer is using your headset.", "Often that is adb, which stays on in the background after SideQuest or a developer tool. Restart the computer and press Install again. Or", "#other", "use the download, which works together with it"],
     "not-a-go": ["That is not an Oculus Go, so nothing was installed.", "This version is made for the Go only. Unplug the other device and choose the Go.", "", ""],
     "unplugged": ["The connection was lost.", "Check the cable, keep the headset awake and press Install again. Nothing is half installed.", "", ""],
     "full": ["Your headset is full.", "Remove an app or some videos, then press Install again.", "", ""],
