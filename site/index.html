@@ -107,7 +107,7 @@
 <p class="lead">Same full offline app, zero locked spots and zero internet permission. The only difference is backdrop sharpness.</p>
 <div class="split top">
 <div class="card" data-tilt>
-<h3>Free SD Edition (0.9.1)</h3>
+<h3>Free SD Edition (0.9.2)</h3>
 <p><b>Free.</b> Everything is unlocked from the first spray.</p>
 <ul class="ticks">
 <li>All 104 spots (30 street walls + 74 world metros)</li>
@@ -121,7 +121,7 @@
 <p><a class="button" href="install.html">Install Free SD</a></p>
 </div>
 <div class="card" data-tilt>
-<h3>Supporter HD Edition (0.9.1)</h3>
+<h3>Supporter HD Edition (0.9.2)</h3>
 <p><b>Supporter unlock.</b> Exact same zero-account offline app with sharper artwork.</p>
 <ul class="ticks">
 <li>Everything in Free SD — same package ID, so paintings &amp; settings carry over</li>
@@ -129,7 +129,7 @@
 <li>No account, no licence check, no internet permission in the APK</li>
 <li>Installs through the local HD <code>.apk</code> WebUSB card on the install page</li>
 </ul>
-<p class="small">Baseline Go build measured 72 FPS (Stale=0, App=7.0 ms). Final SD and HD re-benchmarking on Go runs before claiming locked 72 FPS on HD.</p>
+<p class="small">Measured on real Oculus Go: both Free SD and Supporter HD hold locked 72 FPS (Stale=0 steady; SD App=8.09–8.49 ms, HD App=8.32–8.60 ms, 1.32 GB free).</p>
 <p><a class="button coffee" href="https://buymeacoffee.com/bloombrine"><svg class="cup" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11h17v9a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M23 13h2a4 4 0 0 1 0 8h-2M11 7V4M16 7V4"/></svg>Unlock HD on Buy Me a Coffee</a> <a class="button light" href="install.html#local-hd">Already got the HD .apk?</a></p>
 </div>
 </div>
@@ -144,7 +144,7 @@
 <details><summary>Do I need to be able to draw?</summary><p>No. That is why there is an outline.</p></details>
 <details><summary>Will I be able to use a real can afterwards?</summary><p>You will know the letters, the order and how to plan a piece. A real can still takes practice.</p></details>
 <details><summary>Do I need the internet?</summary><p>Only to install it. The Free SD download is 86.0 MB (keep about 250 MB free) and the Supporter HD build is 167.3 MB (keep about 400 MB free). After that the app has no internet permission and works anywhere.</p></details>
-<details><summary>How fast does it run on the Oculus Go?</summary><p>Our baseline Oculus Go build measured 72 FPS (Stale=0, App=7.0 ms). We are re-benchmarking the final 0.9.1 SD and HD builds on a Go before claiming locked 72 FPS on HD.</p></details>
+<details><summary>How fast does it run on the Oculus Go?</summary><p>Both editions hold locked <strong>72 FPS</strong> (Stale=0 steady) on a real Oculus Go (with live screen mirror running): Free SD measures 8.09–8.49 ms/frame (1.42 GB RAM free, 28.5 °C) and Supporter HD measures 8.32–8.60 ms/frame (1.32 GB RAM free, 29.2–29.5 °C, 1.255 s first swap).</p></details>
 <details><summary>My controller is broken. Can I still paint?</summary><p>Yes, with a Bluetooth gamepad or keyboard. You aim by looking.</p></details>
 <details><summary>Can I add my own drawings?</summary><p>Yes. Copy a black-on-white picture to <code>Android/data/com.burnerschool.vr/files/Templates</code> on the headset. Then open TEMPLATES and choose MY LOCAL.</p></details>
 <details><summary>Is it open source?</summary><p>The website and the installers are, under the MIT licence. The app itself is free to use and to pass on unchanged (Free SD). Supporter HD builds are for the buyer's own headsets.</p></details>
