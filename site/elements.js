@@ -23,7 +23,7 @@
   /* ---- the opening: paint leaves the can, and your mouse is a can too ---- */
   (function () {
     var hero = byId("hero"), sheet = byId("hero-paint");
-    if (!hero || calm || !sheet.getContext) { return; }
+    if (!hero || calm || !sheet || !sheet.getContext) { return; }
     var pen = sheet.getContext("2d"), bits = [], marks = [], picture = hero.querySelector("img"), last = null, turn = 0, owed = 0, size = { w: 0, h: 0 };
     function fit() {
       var box = picture.getBoundingClientRect(), sharp = Math.min(2, devicePixelRatio || 1);

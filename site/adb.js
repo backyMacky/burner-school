@@ -57,6 +57,7 @@
 
   /* The headset sends 20 random bytes and expects them signed as if they were a SHA-1 digest. */
   function signToken(key, token) {
+    if (!token || token.length !== 20) { throw fail("auth-failed", "unexpected ADB auth token length"); }
     var info = [0x30, 0x21, 0x30, 0x09, 0x06, 0x05, 0x2b, 0x0e, 0x03, 0x02, 0x1a, 0x05, 0x00, 0x04, 0x14];
     var block = new Uint8Array(256).fill(0xff);
     block[0] = 0; block[1] = 1;

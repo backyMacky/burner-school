@@ -14,6 +14,12 @@ MAC AND LINUX
 Open a terminal in this folder and type:   sh install.sh
 
 FIRST TIME? The headset needs developer mode, and Windows needs Meta's USB
-driver. Both are steps 1 and 2 of the guide on the website.
+driver. Both are steps 1 and 2 of the guide on the website:
+https://backymacky.github.io/burner-school/install.html
+
+SUPPORTER HD (4K panoramas & 1.5K grounds, same offline app):
+https://buymeacoffee.com/bloombrine
+Drop the downloaded HD .apk into the local HD card on https://backymacky.github.io/burner-school/install.html#local-hd
+(or run: adb install -r BurnerSchool-Go-HD.apk).
 
 Free. No account, no adverts. Paint outside only where you have permission.

@@ -3,7 +3,7 @@
   "use strict";
   var ACTIVITY = "com.burnerschool.vr/com.openpacific.graffiti.GraffitiVrActivity";
   var byId = function (id) { return document.getElementById(id); };
-  var go = byId("go"), play = byId("play"), say = byId("say"), bar = byId("bar"), fix = byId("fix"), pick = byId("pick"), file = byId("file");
+  var go = byId("go"), goLocal = byId("go-local"), play = byId("play"), say = byId("say"), bar = byId("bar"), fix = byId("fix"), pick = byId("pick"), file = byId("file"), fileNote = byId("file-note"), fileClear = byId("file-clear");
   var session = null, chosen = null;
 
   /* What went wrong, in plain words, and where to go next. */
@@ -57,8 +57,8 @@
     return made;
   }
 
-  async function app() {
-    if (chosen) { return new Uint8Array(await chosen.arrayBuffer()); }
+  async function app(useLocal) {
+    if (useLocal && chosen) { return new Uint8Array(await chosen.arrayBuffer()); }
     var facts = await fetch("app/version.json", { cache: "no-store" });
     if (!facts.ok) { return null; }
     facts = await facts.json();
@@ -78,8 +78,13 @@
     return bytes;
   }
 
-  async function start() {
+  async function start(useLocal) {
     var device;
+    if (useLocal && !chosen) {
+      if (fileNote) { fileNote.textContent = "Choose an .apk file first, then press Install local HD .apk via WebUSB."; }
+      if (file) { file.focus(); }
+      return;
+    }
     fix.textContent = "";
     play.hidden = true;
     if (session) { await session.close(); session = null; }
@@ -91,14 +96,15 @@
       return;
     }
     go.disabled = true;
+    if (goLocal) { goLocal.disabled = true; }
     try {
       if (!window.GoInstall.findAdb(device)) { throw Object.assign(new Error("no adb"), { code: "no-developer-mode" }); }
-      show("Getting the app…", null);
-      var bytes = await app().catch(function (error) { if (error.code) { throw error; } return null; });
+      show(useLocal ? "Reading your local APK…" : "Getting the app…", null);
+      var bytes = await app(useLocal).catch(function (error) { if (error.code) { throw error; } return null; });
       if (!bytes) {
         show("This page could not fetch the app by itself.");
-        fix.innerHTML = "<p>Download it from GitHub, choose the file here, then press Install again. <a href=\"https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk\">Download the app</a></p>";
-        pick.hidden = false;
+        fix.innerHTML = "<p>Download it from GitHub, choose it in the local .apk card, then press Install local HD .apk via WebUSB. <a href=\"https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk\">Download the app</a></p>";
+        if (pick) { pick.hidden = false; }
         return;
       }
       show("Connecting…", null);
@@ -110,20 +116,40 @@
       });
       show("Done. Burner School is on your Oculus Go.", 1);
       play.hidden = false;
-      if (byId("thanks")) { byId("thanks").hidden = false; }
-      go.textContent = "Install again";
+      if (byId("thanks") && !useLocal) { byId("thanks").hidden = false; }
+      go.textContent = "Install Free SD again";
     } catch (error) { explain(error); }
-    finally { go.disabled = false; }
+    finally {
+      go.disabled = false;
+      if (goLocal) { goLocal.disabled = false; }
+    }
   }
 
-  file.addEventListener("change", function () { chosen = file.files[0] || null; });
-  go.addEventListener("click", start);
+  function showChosen() {
+    if (!fileNote) { return; }
+    if (chosen) {
+      fileNote.textContent = "Selected: " + chosen.name + " (" + Math.max(1, Math.round(chosen.size / 1e6)) + " MB). Ready to copy over USB.";
+    } else {
+      fileNote.textContent = "No local file selected.";
+    }
+    if (fileClear) { fileClear.hidden = !chosen; }
+  }
+
+  if (file) {
+    file.addEventListener("change", function () { chosen = file.files[0] || null; showChosen(); });
+  }
+  if (fileClear) {
+    fileClear.addEventListener("click", function () { chosen = null; if (file) { file.value = ""; } showChosen(); });
+  }
+  go.addEventListener("click", function () { return start(Boolean(chosen)); });
+  if (goLocal) { goLocal.addEventListener("click", function () { return start(true); }); }
   play.addEventListener("click", async function () {
     try { await session.start(ACTIVITY); show("Put the headset on. You can unplug the cable.", 1); }
     catch (error) { explain(error); }
   });
   if (!navigator.usb) {
     go.disabled = true;
+    if (goLocal) { goLocal.disabled = true; }
     show("This browser cannot reach a headset. Open this page in Chrome or Edge on a computer, or use the download below.");
     byId("other").open = true;
   }

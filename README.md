@@ -12,10 +12,12 @@
 
 <p align="center"><b>Learn graffiti by tracing it, on your Oculus Go.</b><br>Start with bubble letters. End with your own burner.</p>
 
-<p align="center"><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk"><img src="docs/assets/download.svg" alt="Download the APK for Oculus Go" width="420"></a></p>
+<p align="center"><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk"><img src="docs/assets/download.svg" alt="Download the Free SD APK for Oculus Go (0.9.1, 86.0 MB)" width="420"></a></p>
+<p align="center"><sub>Version <code>0.9.1</code> · Free SD (86.0 MB) · Zero internet permission</sub></p>
 
 <p align="center">
 <a href="https://backymacky.github.io/burner-school/install.html"><b>Install guide</b></a> ·
+<a href="https://buymeacoffee.com/bloombrine"><b>Supporter HD</b></a> ·
 <a href="#controls">Controls</a> ·
 <a href="#what-is-in-it">What is in it</a> ·
 <a href="#tested-and-not-tested">Tested</a> ·
@@ -70,11 +72,27 @@ Stuck? Meta's app often gets stuck with a Go. The [full guide](https://backymack
 
 </details>
 
+## Free SD vs Supporter HD (Option B — zero internet permission)
+
+| Edition | Price | Backdrop &amp; ground quality | Size | Install path |
+|---|---|---|---|---|
+| **Free SD (`0.9.1`)** | Free | `2048×1024` panoramas &amp; `1024×1024` grounds | 86.0 MB | 1-click WebUSB at [`https://backymacky.github.io/burner-school/install.html`](https://backymacky.github.io/burner-school/install.html) |
+| **Supporter HD (`0.9.1`)** | Supporter unlock | `4096×2048` 4K panoramas &amp; `1536×1536` sharp grounds | 167.3 MB | [`https://buymeacoffee.com/bloombrine`](https://buymeacoffee.com/bloombrine) → [local HD WebUSB card](https://backymacky.github.io/burner-school/install.html#local-hd) |
+
+Both editions unlock **every** spot, lesson, guide, colour and cap from the first spray, carry **zero `INTERNET` permission**, need **no account**, and share the same package ID and signing key (updating from SD to HD keeps your paintings, settings and music state). Inside VR, the **SD &amp; HD** menu card shows both full `https://` links and opens Oculus Browser, Wolvic, or Firefox Reality via Android `ACTION_VIEW` (downloading works in-headset; installing an `.apk` on Oculus Go is cleanest from [the WebUSB page](https://backymacky.github.io/burner-school/install.html#local-hd) on a computer or `adb install -r`).
+
+<p align="center"><a href="https://buymeacoffee.com/bloombrine"><img src="docs/assets/coffee.svg" alt="Unlock Supporter HD on Buy Me a Coffee" width="420"></a></p>
+
 ## What is in it
 
-<p align="center"><img src="docs/assets/features.svg" alt="Five lessons, 629 colours and 15 caps, paint that drips, 300 stencils, 34 trains and 30 walls, works offline" width="880"></p>
+<p align="center"><img src="docs/assets/features.svg" alt="94 guides and five lessons, 629 colours and 15 caps, paint that drips, 300 stencils, 74 metros and 30 walls (104 spots), works offline" width="880"></p>
 
-Also: 90 more pieces to trace, undo, timelapse replay, photo cards, a boombox, and your own drawings as outlines.
+- **104 spots:** 30 street walls (including 5 newly upgraded P0 walls: `#08`, `#10`, `#14`, `#20`, `#24` with sharp concrete, subway and metro-tile normal maps) + **74 world metros** (including **40 modelled European cars**)
+- **94 guides:** 5 guided lessons (`START` → `BURNER`) + 89 templates, plus your own black-on-white drawings
+- **629 colours, 15 caps, 300 stencils**, drips, chrome, glow, crackle paint, undo, timelapse replay and photo cards
+- **Burner School branded start menu &amp; spray-can emblem** (`#FFC43D` Sunflower, `#17181C` Tar, `#FF5C39` Hot Coral, `#2F9E8F` Canal Teal) with a **6-step segmented interactive tutorial**
+- **Fixed default wing layout:** **Cans = LEFT wing**, **Cam / Nav = RIGHT wing**, **Menu = bottom dock bar** (wings only swap if you explicitly enable Swap Wings in `BLACKBOOK → PREFS`)
+- **Boombox:** 5 tapes + 4 beat presets with cold-start music resume (picks up where you left off across restarts)
 
 | Lesson 1 | Lesson 2 | Lesson 3 | Lesson 4 | Lesson 5 |
 |---|---|---|---|---|
@@ -95,7 +113,7 @@ explains what is happening. It uses no library and sends us nothing.
 |---|---|
 | Install button code, Windows installer, shell installer | Each installed the app on an Android 7.1 emulator, the Go's Android version |
 | Install button against a simulated headset | 14 checks passed, such as a pulled cable, a full headset and a wrong device |
-| The app on a real Oculus Go | Installed in 9 seconds with the code of the Install button, sent through adb. Runs at 72 frames per second |
+| The app on a real Oculus Go | Installed in 9 seconds with the code of the Install button, sent through adb. Baseline Go build measured **72 FPS (`Stale=0`, `App=7.0 ms`)**. Final `0.9.1` SD &amp; HD Go re-benchmarking runs before claiming locked 72 FPS on HD |
 | Starting it on a real Oculus Go | 102 cold starts in a row without a problem. Version 0.9.0 stayed black in 2 of 34, so please update |
 | Pressing Install in Chrome with a real Oculus Go | Finds and opens the headset. It then stopped, as it should, because adb was using the headset. **A complete run is still to do.** [Tell us how it went](https://github.com/backyMacky/burner-school/issues/new/choose) |
 | Shell installer on a real Mac or Linux computer | **Not tested yet** |
