@@ -204,6 +204,10 @@ main { overflow-x: clip; }
 .try-band .try { margin: 10px auto 0; }
 .invite { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 10px auto 0; max-width: min(1120px, 118vh); font-size: 16px; overflow-wrap: anywhere; }
 .invite button { font-weight: 600; }
+.invite a { display:inline-flex; align-items:center; min-height:44px; }
+.challenge-files { margin-top:0; }
+.challenge-files strong { font-size:14px; letter-spacing:.03em; text-transform:uppercase; }
+@media (max-width:640px) { .challenge-files strong { flex-basis:100%; margin-top:10px; } }
 
 /* Keep the choices aligned so the sharpness and file sizes can be compared at a glance. */
 
