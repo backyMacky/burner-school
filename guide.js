@@ -41,13 +41,21 @@
   function follow() {
     var index = steps.findIndex(function (step) { return "#" + step.id === location.hash; });
     if (index >= 0) { go(index, false); bar.scrollIntoView({ block: "start" }); }
-    if (location.hash === "#other") { go(3, false); document.getElementById("other").open = true; }
+    // The local file and download links point inside step four, which starts hidden.
+    if (["#other", "#local-hd", "#installer"].includes(location.hash)) {
+      var target = document.getElementById(location.hash.slice(1));
+      go(steps.indexOf(target.closest("li")), false);
+      if (target.id === "other") { target.open = true; }
+      target.scrollIntoView({ block: "start" });
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
   }
   next.addEventListener("click", function () { go(at + 1 === skip ? at + 2 : at + 1, true); });
   back.addEventListener("click", function () { go(at - 1 === skip ? at - 2 : at - 1, true); });
   every.addEventListener("click", function () { all = !all; paint(); });
   document.addEventListener("click", function (event) {
-    var link = event.target.closest && event.target.closest("a[href^='#step-'], a[href='#other']");
+    var link = event.target.closest && event.target.closest("a[href^='#step-'], a[href='#other'], a[href='#local-hd'], a[href='#installer']");
     if (link) { setTimeout(follow, 0); }
   });
   addEventListener("hashchange", follow);
@@ -59,10 +67,11 @@
   /* On a phone the button cannot work, so help people get this page onto their computer. */
   if (phone) {
     var box = document.getElementById("phone"), send = document.getElementById("phone-send"), told = document.getElementById("phone-told");
-    var address = location.href.split("#")[0];
     box.hidden = false;
     send.addEventListener("click", function () {
+      var address = location.href.split("#")[0] + (location.hash === "#local-hd" ? "#local-hd" : "");
       if (navigator.share) { navigator.share({ title: document.title, url: address }).catch(function () { /* closed */ }); return; }
+      if (!navigator.clipboard) { told.textContent = address; return; }
       navigator.clipboard.writeText(address).then(function () { told.textContent = "Copied. Paste it into a message to yourself."; },
         function () { told.textContent = address; });
     });

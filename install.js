@@ -14,9 +14,11 @@
     "not-a-go": ["That is not an Oculus Go, so nothing was installed.", "This version is made for the Go only. Unplug the other device and choose the Go.", "", ""],
     "unplugged": ["The connection was lost.", "Check the cable, keep the headset awake and press Install again. Nothing is half installed.", "", ""],
     "full": ["Your headset is full.", "Remove an app or some videos, then press Install again.", "", ""],
-    "other-copy": ["A different copy of Burner School is already on this headset.", "Remove it on the headset first. That also deletes the paintings made with it.", "#help", "More help"],
+    "other-copy": ["A different copy of Burner School is already on this headset.", "Back up your paintings before changing copies. Removing an app also deletes paintings made with it.", "#help", "More help"],
     "newer-copy": ["You already have a newer version.", "There is nothing to do. Have fun.", "", ""],
-    "wrong-file": ["The app file is damaged or is not made for the Go.", "Reload this page and try again, or use the download.", "#other", "Show the download"]
+    "wrong-file": ["The app file is damaged or is not made for the Go.", "Reload this page and try again, or use the download.", "#other", "Show the download"],
+    "wrong-local": ["That file doesn’t match the current SD or HD release.", "Check the version and download the latest APK from its original source. Nothing was installed.", "#local-hd", "Choose another file"],
+    "no-manifest": ["Couldn’t check your file against the current release.", "Check your internet connection and try again. Nothing was installed.", "#local-hd", "Back to your file"]
   };
 
   function show(message, part) {
@@ -57,11 +59,24 @@
     return made;
   }
 
-  async function app(useLocal) {
-    if (useLocal && chosen) { return new Uint8Array(await chosen.arrayBuffer()); }
+  async function hash(bytes) {
+    var digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  async function app(local) {
     var facts = await fetch("app/version.json", { cache: "no-store" });
     if (!facts.ok) { return null; }
     facts = await facts.json();
+    // Both editions share a package name. Verify the actual file before opening USB.
+    if (local) {
+      if (local.size === facts.hdSizeBytes || local.size === facts.size) {
+        var data = new Uint8Array(await local.arrayBuffer()), digest = await hash(data);
+        if (data.length === facts.hdSizeBytes && digest === facts.hdSha256) { return { bytes: data, edition: "Supporter HD" }; }
+        if (data.length === facts.size && digest === facts.sha256) { return { bytes: data, edition: "Free SD" }; }
+      }
+      throw Object.assign(new Error("checksum"), { code: "wrong-local" });
+    }
     var answer = await fetch("app/BurnerSchool-Go.apk?v=" + encodeURIComponent(facts.version));
     if (!answer.ok || !answer.body) { return null; }
     var reader = answer.body.getReader(), bytes = new Uint8Array(facts.size), at = 0;
@@ -73,20 +88,21 @@
       at += step.value.length;
       show("Getting the app: " + Math.round(at / 1e6) + " of " + Math.round(facts.size / 1e6) + " MB", at / facts.size);
     }
-    var hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-    if (at !== facts.size || hash !== facts.sha256) { throw Object.assign(new Error("checksum"), { code: "wrong-file" }); }
-    return bytes;
+    if (at !== facts.size || await hash(bytes) !== facts.sha256) { throw Object.assign(new Error("checksum"), { code: "wrong-file" }); }
+    return { bytes: bytes, edition: "Free SD" };
   }
 
   async function start(useLocal) {
-    var device;
-    if (useLocal && !chosen) {
-      if (fileNote) { fileNote.textContent = "Choose an .apk file first, then press Install local HD .apk via WebUSB."; }
+    var device, local = useLocal ? chosen : null;
+    if (useLocal && !local) {
+      if (fileNote) { fileNote.textContent = "Choose an .apk file first, then press Install selected APK."; }
       if (file) { file.focus(); }
       return;
     }
     fix.textContent = "";
     play.hidden = true;
+    if (byId("thanks")) { byId("thanks").hidden = true; }
+    byId("install-status").scrollIntoView({ block: "nearest" });
     if (session) { await session.close(); session = null; }
     // The browser only opens its list right after a click, so choose the headset first.
     try { device = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x2833 }] }); }
@@ -97,38 +113,42 @@
     }
     go.disabled = true;
     if (goLocal) { goLocal.disabled = true; }
+    file.disabled = fileClear.disabled = true;
     try {
       if (!window.GoInstall.findAdb(device)) { throw Object.assign(new Error("no adb"), { code: "no-developer-mode" }); }
-      show(useLocal ? "Reading your local APK…" : "Getting the app…", null);
-      var bytes = await app(useLocal).catch(function (error) { if (error.code) { throw error; } return null; });
-      if (!bytes) {
+      show(useLocal ? "Checking your local APK…" : "Getting the app…", null);
+      var release = await app(local).catch(function (error) { if (error.code) { throw error; } return null; });
+      if (!release) {
+        if (local) { throw Object.assign(new Error("version.json"), { code: "no-manifest" }); }
         show("This page could not fetch the app by itself.");
-        fix.innerHTML = "<p>Download it from GitHub, choose it in the local .apk card, then press Install local HD .apk via WebUSB. <a href=\"https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk\">Download the app</a></p>";
+        fix.innerHTML = "<p><a href=\"#other\">Download a Free SD installer or the APK for SideQuest.</a></p>";
         if (pick) { pick.hidden = false; }
         return;
       }
       show("Connecting…", null);
-      session = await window.GoInstall.install(device, await key(), bytes, function (step, value) {
+      session = await window.GoInstall.install(device, await key(), release.bytes, function (step, value) {
         if (step === "prompt") { show("Put the headset on now. Tick \"Always allow from this computer\" and choose OK.", null); }
         if (step === "found") { show("Connected. Copying the app…", 0); }
         if (step === "copy") { show("Copying to the headset: " + Math.round(value * 100) + "%. Leave the cable in.", value); }
         if (step === "install") { show("Almost there: the headset is installing it…", null); }
       });
-      show("Done. Burner School is on your Oculus Go.", 1);
+      show("Done. Burner School " + release.edition + " is on your Oculus Go.", 1);
       play.hidden = false;
-      if (byId("thanks") && !useLocal) { byId("thanks").hidden = false; }
-      go.textContent = "Install Free SD again";
+      if (byId("thanks") && release.edition === "Free SD") { byId("thanks").hidden = false; }
+      if (!useLocal) { go.textContent = "Install Free SD again"; }
     } catch (error) { explain(error); }
     finally {
       go.disabled = false;
       if (goLocal) { goLocal.disabled = false; }
+      file.disabled = fileClear.disabled = false;
+      byId("install-status").scrollIntoView({ block: "nearest" });
     }
   }
 
   function showChosen() {
     if (!fileNote) { return; }
     if (chosen) {
-      fileNote.textContent = "Selected: " + chosen.name + " (" + Math.max(1, Math.round(chosen.size / 1e6)) + " MB). Ready to copy over USB.";
+      fileNote.textContent = "Selected: " + chosen.name + " (" + Math.max(1, Math.round(chosen.size / 1e6)) + " MB). We’ll check it before installing.";
     } else {
       fileNote.textContent = "No local file selected.";
     }
@@ -141,7 +161,7 @@
   if (fileClear) {
     fileClear.addEventListener("click", function () { chosen = null; if (file) { file.value = ""; } showChosen(); });
   }
-  go.addEventListener("click", function () { return start(Boolean(chosen)); });
+  go.addEventListener("click", function () { return start(false); });
   if (goLocal) { goLocal.addEventListener("click", function () { return start(true); }); }
   play.addEventListener("click", async function () {
     try { await session.start(ACTIVITY); show("Put the headset on. You can unplug the cable.", 1); }

@@ -252,5 +252,17 @@
       setTimeout(function () { URL.revokeObjectURL(link.href); }, 5000);
     });
   });
+  // Share the blank lesson only. Neither the artwork nor the visitor's URL parameters travel with it.
+  var invite = byId("wall-invite"), feedback = byId("wall-link");
+  invite.hidden = false;
+  invite.addEventListener("click", async function () {
+    var url = document.querySelector("link[rel=canonical]").href + "#try";
+    try {
+      await navigator.clipboard.writeText(url);
+      feedback.textContent = "Copied. Your friend gets a fresh wall.";
+    } catch (ignored) {
+      feedback.textContent = url;
+    }
+  });
   byId("wall-tools").hidden = false;
 })();
