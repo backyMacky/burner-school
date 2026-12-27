@@ -18,6 +18,7 @@
 <p align="center">
 <a href="https://backymacky.github.io/burner-school/install.html"><b>Install guide</b></a> ·
 <a href="https://backymacky.github.io/burner-school/#try"><b>Paint in your browser</b></a> ·
+<a href="https://github.com/backyMacky/burner-school/discussions/3"><b>Three-colour challenge</b></a> ·
 <a href="#controls">Controls</a> ·
 <a href="#what-is-in-it">What is in it</a> ·
 <a href="#tested-and-not-tested">Tested</a> ·
@@ -82,6 +83,8 @@ Free SD includes every lesson, street wall, train and spray tool. HD changes the
 | Supporter HD | Up to 4096 × 2048 | 1536 × 1536 | 180.4 MB | [Check availability](https://backymacky.github.io/burner-school/#editions) · [Install a file you own](https://backymacky.github.io/burner-school/install.html#local-hd) |
 
 HD has 63 larger panoramas. The New York R211 station uses the same 2048-pixel view in both editions.
+The HD download costs US$9 once. The Shop listing is coming soon.
+Extract the ZIP on your computer and select the .apk in the [HD installer](https://backymacky.github.io/burner-school/install.html#local-hd). Leave SD installed when updating.
 A [coffee](https://buymeacoffee.com/bloombrine) is a tip for the developer. It doesn’t include an HD download.
 
 ## What is in it

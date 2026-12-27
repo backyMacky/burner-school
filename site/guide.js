@@ -41,6 +41,11 @@
   function follow() {
     var index = steps.findIndex(function (step) { return "#" + step.id === location.hash; });
     if (index >= 0) { go(index, false); bar.scrollIntoView({ block: "start" }); }
+    if (location.hash === "#hd-help") {
+      var help = document.getElementById("hd-help");
+      help.open = true;
+      help.scrollIntoView({ block: "start" });
+    }
     // The local file and download links point inside step four, which starts hidden.
     if (["#other", "#local-hd", "#installer"].includes(location.hash)) {
       var target = document.getElementById(location.hash.slice(1));
@@ -55,7 +60,7 @@
   back.addEventListener("click", function () { go(at - 1 === skip ? at - 2 : at - 1, true); });
   every.addEventListener("click", function () { all = !all; paint(); });
   document.addEventListener("click", function (event) {
-    var link = event.target.closest && event.target.closest("a[href^='#step-'], a[href='#other'], a[href='#local-hd'], a[href='#installer']");
+    var link = event.target.closest && event.target.closest("a[href^='#step-'], a[href='#other'], a[href='#local-hd'], a[href='#installer'], a[href='#hd-help']");
     if (link) { setTimeout(follow, 0); }
   });
   addEventListener("hashchange", follow);

@@ -253,10 +253,20 @@
     });
   });
   // Share the blank lesson only. Neither the artwork nor the visitor's URL parameters travel with it.
-  var invite = byId("wall-invite"), feedback = byId("wall-link");
+  var invite = byId("wall-invite"), feedback = byId("wall-link"), share = byId("wall-share");
+  var url = document.querySelector("link[rel=canonical]").href + "#try";
+  if (typeof navigator.share === "function") {
+    share.hidden = false;
+    share.addEventListener("click", async function () {
+      try {
+        await navigator.share({ title: "Burner School", text: "Can you paint START with three colours?", url: url });
+      } catch (error) {
+        if (error.name !== "AbortError") { feedback.textContent = url; }
+      }
+    });
+  }
   invite.hidden = false;
   invite.addEventListener("click", async function () {
-    var url = document.querySelector("link[rel=canonical]").href + "#try";
     try {
       await navigator.clipboard.writeText(url);
       feedback.textContent = "Copied. Your friend gets a fresh wall.";
