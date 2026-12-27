@@ -23,7 +23,8 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 
 ## The app, the pictures, the logo and the name
 
-You may use the app for free and pass on the unchanged file, also for free. You may not sell it,
+You may use Free SD for free and pass on the unchanged Free SD file for free.
+Supporter HD is for the buyer’s own headsets. You may not sell either edition,
 change it, or use the pictures, logo or name for something else. All other rights are reserved.
 The app comes as it is, without warranty.
 
