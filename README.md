@@ -12,12 +12,12 @@
 
 <p align="center"><b>Learn graffiti by tracing it, on your Oculus Go.</b><br>Start with bubble letters. End with your own burner.</p>
 
-<p align="center"><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk"><img src="docs/assets/download.svg" alt="Download the Free SD APK for Oculus Go (0.9.3, 86.4 MB)" width="420"></a></p>
-<p align="center"><sub>Version <code>0.9.3</code> · Free SD (86.4 MB) · Zero internet permission</sub></p>
+<p align="center"><a href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk"><img src="docs/assets/download.svg" alt="Download the Free SD APK for Oculus Go (0.9.4, 94.1 MB)" width="420"></a></p>
+<p align="center"><sub>Version <code>0.9.4</code> · Free SD (94.1 MB) · Zero internet permission</sub></p>
 
 <p align="center">
 <a href="https://backymacky.github.io/burner-school/install.html"><b>Install guide</b></a> ·
-<a href="https://buymeacoffee.com/bloombrine"><b>Supporter HD</b></a> ·
+<a href="https://backymacky.github.io/burner-school/#try"><b>Paint in your browser</b></a> ·
 <a href="#controls">Controls</a> ·
 <a href="#what-is-in-it">What is in it</a> ·
 <a href="#tested-and-not-tested">Tested</a> ·
@@ -72,16 +72,17 @@ Stuck? Meta's app often gets stuck with a Go. The [full guide](https://backymack
 
 </details>
 
-## Free SD vs Supporter HD (Option B — zero internet permission)
+## Choose a picture set
 
-| Edition | Price | Backdrop &amp; ground quality | Size | Install path |
+Free SD includes every lesson, street wall, train and spray tool. HD changes the scenery. You can install either version over the other without uninstalling the app.
+
+| Edition | Panoramas | Ground textures | Size | Get started |
 |---|---|---|---|---|
-| **Free SD (`0.9.3`)** | Free | `2048×1024` panoramas &amp; `1024×1024` grounds | 86.4 MB | 1-click WebUSB at [`https://backymacky.github.io/burner-school/install.html`](https://backymacky.github.io/burner-school/install.html) |
-| **Supporter HD (`0.9.3`)** | Supporter unlock | `4096×2048` 4K panoramas &amp; `1536×1536` sharp grounds | 169.0 MB | [`https://buymeacoffee.com/bloombrine`](https://buymeacoffee.com/bloombrine) → [local HD WebUSB card](https://backymacky.github.io/burner-school/install.html#local-hd) |
+| Free SD | 2048 × 1024 | 1024 × 1024 | 94.1 MB | [Install free](https://backymacky.github.io/burner-school/install.html) |
+| Supporter HD | Up to 4096 × 2048 | 1536 × 1536 | 180.4 MB | [Check availability](https://backymacky.github.io/burner-school/#editions) · [Install a file you own](https://backymacky.github.io/burner-school/install.html#local-hd) |
 
-Both editions unlock **every** spot, lesson, guide, colour and cap from the first spray, carry **zero `INTERNET` permission**, need **no account**, and share the same package ID and signing key (updating from SD to HD keeps your paintings, settings and music state). Inside VR, the **SD &amp; HD** menu card shows both full `https://` links and opens Oculus Browser, Wolvic, or Firefox Reality via Android `ACTION_VIEW` (downloading works in-headset; installing an `.apk` on Oculus Go is cleanest from [the WebUSB page](https://backymacky.github.io/burner-school/install.html#local-hd) on a computer or `adb install -r`).
-
-<p align="center"><a href="https://buymeacoffee.com/bloombrine"><img src="docs/assets/coffee.svg" alt="Unlock Supporter HD on Buy Me a Coffee" width="420"></a></p>
+HD has 63 larger panoramas. The New York R211 station uses the same 2048-pixel view in both editions.
+A [coffee](https://buymeacoffee.com/bloombrine) is a tip for the developer. It doesn’t include an HD download.
 
 ## What is in it
 
@@ -104,19 +105,17 @@ Both editions unlock **every** spot, lesson, guide, colour and cap from the firs
 
 <p align="center"><img src="docs/assets/architecture.svg" alt="The app goes from GitHub to your browser, which checks it and copies it over USB to the headset" width="880"></p>
 
-The Install button is plain code you can read: [adb.js](https://github.com/backyMacky/burner-school/blob/main/site/adb.js) talks to the headset, [install.js](https://github.com/backyMacky/burner-school/blob/main/site/install.js)
+The installer runs in your browser. [adb.js](https://github.com/backyMacky/burner-school/blob/main/site/adb.js) talks to the headset, [install.js](https://github.com/backyMacky/burner-school/blob/main/site/install.js)
 explains what is happening. It uses no library and sends us nothing.
 
 ## Tested, and not tested
 
-| What | Result, 25 December 2026 |
+| Check | Result |
 |---|---|
-| Install button code, Windows installer, shell installer | Each installed the app on an Android 7.1 emulator, the Go's Android version |
-| Install button against a simulated headset | 14 checks passed, such as a pulled cable, a full headset and a wrong device |
-| The app on a real Oculus Go | Verified on `Pacific` (`0.9.2` baseline, 0 `INTERNET` perms). **Free SD:** locked **72 FPS** (`Stale=0` steady, `App=8.09–8.49 ms`, `Free=1,420 MB`, `28.5 °C`). **Supporter HD:** locked **72 FPS** (`Stale=0` steady, `App=8.32–8.60 ms`, `Free=1,322 MB`, `29.2–29.5 °C`, `1.255 s` first swap). In-place SD→HD update preserved `firstInstallTime`; `ACTION_VIEW` routed `https://buymeacoffee.com/bloombrine` cleanly to `com.oculus.os.vrbrowserlauncher`. `0.9.3` verified on host/DEX/asset/uniqueness tests (on-headset re-check pending next Go session) |
-| Starting it on a real Oculus Go | 102 cold starts in a row without a problem. Version 0.9.0 stayed black in 2 of 34, so please update |
-| Pressing Install in Chrome with a real Oculus Go | Finds and opens the headset. It then stopped, as it should, because adb was using the headset. **A complete run is still to do.** [Tell us how it went](https://github.com/backyMacky/burner-school/issues/new/choose) |
-| Shell installer on a real Mac or Linux computer | **Not tested yet** |
+| Scene files | All 30 walls and 74 trains checked in both APKs. The trains use 34 station backdrops. |
+| Installer | 22 simulated checks cover interrupted transfers, insufficient space, selecting the wrong device and verifying both files. |
+| Headset performance | Both editions reached 72 FPS on one Oculus Go on version 0.9.2. The current build still needs a headset run. |
+| Browser installation | A full USB install from Chrome on an Oculus Go is still unverified. [Tell us how it went](https://github.com/backyMacky/burner-school/issues/new/choose). |
 
 ## Safe to install?
 
