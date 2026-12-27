@@ -18,7 +18,7 @@
     "newer-copy": ["You already have a newer version.", "There is nothing to do. Have fun.", "", ""],
     "wrong-file": ["The app file is damaged or is not made for the Go.", "Reload this page and try again, or use the download.", "#other", "Show the download"],
     "zip": ["Extract the ZIP first.", "Open the extracted folder and choose its .apk file. Nothing was installed.", "#hd-help", "Show extraction steps"],
-    "sd-for-hd": ["This is Free SD. You selected Supporter HD.", "Choose the APK from your HD order, or select Free SD if you want to install SD. Nothing was installed.", "#local-hd", "Check my file"],
+    "sd-for-hd": ["This is Free SD. You selected Supporter HD.", "Choose the ZIP or APK from your HD order, or select Free SD if you want to install SD. Nothing was installed.", "#local-hd", "Check my file"],
     "hd-for-sd": ["This is Supporter HD. You selected Free SD.", "Select Supporter HD to install this file. Nothing was installed.", "#local-hd", "Check my file"],
     "wrong-local": ["That file doesn’t match the current SD or HD release.", "Check the version and download again from the original source. For HD, use your existing order. Nothing was installed.", "#hd-help", "Find my download"],
     "read-failed": ["Couldn’t read this file.", "Save it to your computer, then select the extracted APK again. Nothing was installed.", "#local-hd", "Choose another file"],
@@ -99,7 +99,7 @@
     goLocal.disabled = !navigator.usb;
     if (!local) {
       fileNote.textContent = "No local file selected.";
-      show("Choose an APK to check it, or install Free SD from the web.");
+      show("Choose your HD ZIP or an APK, or install Free SD from the web.");
       return;
     }
     play.hidden = true;
@@ -111,25 +111,37 @@
       goLocal.disabled = false;
       explain({ code: code });
     }
-    if (/\.zip$/i.test(local.name)) { reject("zip"); return; }
+    var zip = /\.zip$/i.test(local.name), info = file.dataset || {};
+    if (zip && (!local.size || local.size !== Number(info.zipSize))) { reject("zip"); return; }
     goLocal.disabled = true;
     fileNote.textContent = "Checking " + local.name + " on this computer…";
     show("Checking the current release…", null);
     var facts = await manifest().catch(function () { return null; });
     if (current !== attempt) { return; }
-    if (!facts || !(hd ? facts.hdSha256 : facts.sha256)) { reject("no-manifest"); return; }
-    if (!local.size || (local.size !== facts.hdSizeBytes && local.size !== facts.size)) { reject("wrong-local"); return; }
+    if (!facts || !((hd || zip) ? facts.hdSha256 : facts.sha256)) { reject("no-manifest"); return; }
+    if (!zip && (!local.size || (local.size !== facts.hdSizeBytes && local.size !== facts.size))) { reject("wrong-local"); return; }
     var bytes, digest;
     try {
       bytes = new Uint8Array(await local.arrayBuffer());
       digest = await hash(bytes);
+      if (current !== attempt) { return; }
+      if (zip) {
+        // The Shop may rename the ZIP. Authenticate the whole file before taking
+        // the stored APK from its known position. Never unpack arbitrary archives.
+        var offset = Number(info.zipOffset);
+        if (digest !== info.zipSha256 || !Number.isSafeInteger(offset) || offset < 30 ||
+            !Number.isSafeInteger(facts.hdSizeBytes) || facts.hdSizeBytes <= 0 ||
+            offset + facts.hdSizeBytes >= bytes.length) { reject("wrong-local"); return; }
+        bytes = bytes.subarray(offset, offset + facts.hdSizeBytes);
+        digest = await hash(bytes);
+      }
     } catch (error) {
       if (current === attempt) { reject("read-failed"); }
       return;
     }
     if (current !== attempt) { return; }
     var isHD = bytes.length === facts.hdSizeBytes && digest === facts.hdSha256;
-    var isSD = bytes.length === facts.size && digest === facts.sha256;
+    var isSD = !zip && bytes.length === facts.size && digest === facts.sha256;
     if (!isHD && !isSD) { reject("wrong-local"); return; }
     if (hd && !isHD) { reject("sd-for-hd"); return; }
     if (!hd && !isSD) { reject("hd-for-sd"); return; }
@@ -142,7 +154,7 @@
   async function start(useLocal) {
     var device, release = useLocal ? verified : null;
     if (useLocal && !chosen) {
-      if (fileNote) { fileNote.textContent = "Choose an .apk file first, then press Install selected APK."; }
+      if (fileNote) { fileNote.textContent = "Choose your HD ZIP or an .apk file first, then press Install selected APK."; }
       if (file) { file.focus(); }
       return;
     }

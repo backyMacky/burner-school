@@ -74,7 +74,8 @@
     var box = document.getElementById("phone"), send = document.getElementById("phone-send"), told = document.getElementById("phone-told");
     box.hidden = false;
     send.addEventListener("click", function () {
-      var address = location.href.split("#")[0] + (location.hash === "#local-hd" ? "#local-hd" : "");
+      // Share the installer without any purchase or referral parameters.
+      var address = location.origin + location.pathname + (location.hash === "#local-hd" ? "#local-hd" : "");
       if (navigator.share) { navigator.share({ title: document.title, url: address }).catch(function () { /* closed */ }); return; }
       if (!navigator.clipboard) { told.textContent = address; return; }
       navigator.clipboard.writeText(address).then(function () { told.textContent = "Copied. Paste it into a message to yourself."; },
