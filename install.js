@@ -4,7 +4,7 @@
   var ACTIVITY = "com.burnerschool.vr/com.openpacific.graffiti.GraffitiVrActivity";
   var byId = function (id) { return document.getElementById(id); };
   var go = byId("go"), goLocal = byId("go-local"), play = byId("play"), say = byId("say"), bar = byId("bar"), fix = byId("fix"), pick = byId("pick"), file = byId("file"), fileNote = byId("file-note"), fileClear = byId("file-clear");
-  var session = null, chosen = null;
+  var edition = byId("local-edition"), session = null, chosen = null, verified = null, attempt = 0;
 
   /* What went wrong, in plain words, and where to go next. */
   var HELP = {
@@ -17,7 +17,11 @@
     "other-copy": ["A different copy of Burner School is already on this headset.", "Back up your paintings before changing copies. Removing an app also deletes paintings made with it.", "#help", "More help"],
     "newer-copy": ["You already have a newer version.", "There is nothing to do. Have fun.", "", ""],
     "wrong-file": ["The app file is damaged or is not made for the Go.", "Reload this page and try again, or use the download.", "#other", "Show the download"],
-    "wrong-local": ["That file doesn’t match the current SD or HD release.", "Check the version and download the latest APK from its original source. Nothing was installed.", "#local-hd", "Choose another file"],
+    "zip": ["Extract the ZIP first.", "Open the extracted folder and choose its .apk file. Nothing was installed.", "#hd-help", "Show extraction steps"],
+    "sd-for-hd": ["This is Free SD. You selected Supporter HD.", "Choose the APK from your HD order, or select Free SD if you want to install SD. Nothing was installed.", "#local-hd", "Check my file"],
+    "hd-for-sd": ["This is Supporter HD. You selected Free SD.", "Select Supporter HD to install this file. Nothing was installed.", "#local-hd", "Check my file"],
+    "wrong-local": ["That file doesn’t match the current SD or HD release.", "Check the version and download again from the original source. For HD, use your existing order. Nothing was installed.", "#hd-help", "Find my download"],
+    "read-failed": ["Couldn’t read this file.", "Save it to your computer, then select the extracted APK again. Nothing was installed.", "#local-hd", "Choose another file"],
     "no-manifest": ["Couldn’t check your file against the current release.", "Check your internet connection and try again. Nothing was installed.", "#local-hd", "Back to your file"]
   };
 
@@ -26,8 +30,11 @@
     bar.hidden = part === undefined;
     if (part === null) { bar.removeAttribute("value"); } else if (part !== undefined) { bar.value = Math.round(part * 100); }
   }
-  function explain(error) {
+  function explain(error, local) {
     var help = HELP[error.code] || ["It did not work this time.", "Unplug the cable, plug it back in and press Install again.", "#other", "Use the download instead"];
+    if (local && help[2] === "#other") {
+      help = [help[0], "Close other USB tools, reconnect your Go and retry with your verified file.", "#hd-help", "HD installation help"];
+    }
     show(help[0]);
     fix.textContent = "";
     var line = document.createElement("p");
@@ -40,12 +47,6 @@
       line.appendChild(link);
     }
     fix.appendChild(line);
-    if (!HELP[error.code]) {
-      var small = document.createElement("p");
-      small.className = "small";
-      small.textContent = "For a bug report: " + (error.code || error.name || "error") + ", " + String(error.message || "").slice(0, 200);
-      fix.appendChild(small);
-    }
   }
 
   /* The headset remembers this browser by a key. It stays in this browser. */
@@ -64,19 +65,14 @@
     return Array.from(new Uint8Array(digest)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
   }
 
-  async function app(local) {
+  async function manifest() {
     var facts = await fetch("app/version.json", { cache: "no-store" });
-    if (!facts.ok) { return null; }
-    facts = await facts.json();
-    // Both editions share a package name. Verify the actual file before opening USB.
-    if (local) {
-      if (local.size === facts.hdSizeBytes || local.size === facts.size) {
-        var data = new Uint8Array(await local.arrayBuffer()), digest = await hash(data);
-        if (data.length === facts.hdSizeBytes && digest === facts.hdSha256) { return { bytes: data, edition: "Supporter HD" }; }
-        if (data.length === facts.size && digest === facts.sha256) { return { bytes: data, edition: "Free SD" }; }
-      }
-      throw Object.assign(new Error("checksum"), { code: "wrong-local" });
-    }
+    return facts.ok ? facts.json() : null;
+  }
+
+  async function streamSD() {
+    var facts = await manifest();
+    if (!facts) { return null; }
     var answer = await fetch("app/BurnerSchool-Go.apk?v=" + encodeURIComponent(facts.version));
     if (!answer.ok || !answer.body) { return null; }
     var reader = answer.body.getReader(), bytes = new Uint8Array(facts.size), at = 0;
@@ -92,34 +88,91 @@
     return { bytes: bytes, edition: "Free SD" };
   }
 
+  // Hash before the Install click. A slow disk or network could consume the browser's
+  // short user activation window if we did this between the click and requestDevice.
+  async function checkChosen() {
+    var local = chosen, current = ++attempt;
+    verified = null;
+    fix.textContent = "";
+    fileClear.hidden = !local;
+    goLocal.textContent = "Install selected APK";
+    goLocal.disabled = !navigator.usb;
+    if (!local) {
+      fileNote.textContent = "No local file selected.";
+      show("Choose an APK to check it, or install Free SD from the web.");
+      return;
+    }
+    play.hidden = true;
+    if (byId("thanks")) { byId("thanks").hidden = true; }
+    var hd = edition.value === "hd";
+    function reject(code) {
+      fileNote.textContent = HELP[code][0];
+      goLocal.textContent = "Check file again";
+      goLocal.disabled = false;
+      explain({ code: code });
+    }
+    if (/\.zip$/i.test(local.name)) { reject("zip"); return; }
+    goLocal.disabled = true;
+    fileNote.textContent = "Checking " + local.name + " on this computer…";
+    show("Checking the current release…", null);
+    var facts = await manifest().catch(function () { return null; });
+    if (current !== attempt) { return; }
+    if (!facts || !(hd ? facts.hdSha256 : facts.sha256)) { reject("no-manifest"); return; }
+    if (!local.size || (local.size !== facts.hdSizeBytes && local.size !== facts.size)) { reject("wrong-local"); return; }
+    var bytes, digest;
+    try {
+      bytes = new Uint8Array(await local.arrayBuffer());
+      digest = await hash(bytes);
+    } catch (error) {
+      if (current === attempt) { reject("read-failed"); }
+      return;
+    }
+    if (current !== attempt) { return; }
+    var isHD = bytes.length === facts.hdSizeBytes && digest === facts.hdSha256;
+    var isSD = bytes.length === facts.size && digest === facts.sha256;
+    if (!isHD && !isSD) { reject("wrong-local"); return; }
+    if (hd && !isHD) { reject("sd-for-hd"); return; }
+    if (!hd && !isSD) { reject("hd-for-sd"); return; }
+    verified = { bytes: bytes, edition: hd ? "Supporter HD" : "Free SD" };
+    fileNote.textContent = "Verified " + verified.edition + " · " + local.name;
+    goLocal.disabled = !navigator.usb;
+    show(navigator.usb ? "Ready. Press Install selected APK to connect your Go." : "File verified. Open this page in Chrome or Edge on a computer to install.");
+  }
+
   async function start(useLocal) {
-    var device, local = useLocal ? chosen : null;
-    if (useLocal && !local) {
+    var device, release = useLocal ? verified : null;
+    if (useLocal && !chosen) {
       if (fileNote) { fileNote.textContent = "Choose an .apk file first, then press Install selected APK."; }
       if (file) { file.focus(); }
       return;
+    }
+    if (useLocal && !release) { return checkChosen(); }
+    if (!useLocal && chosen && !verified && goLocal.disabled) {
+      // The independent Free SD action cancels a pending check, including its late result.
+      ++attempt;
+      fileNote.textContent = "File check cancelled. Check your file again before installing.";
+      goLocal.textContent = "Check file again";
     }
     fix.textContent = "";
     play.hidden = true;
     if (byId("thanks")) { byId("thanks").hidden = true; }
     byId("install-status").scrollIntoView({ block: "nearest" });
-    if (session) { await session.close(); session = null; }
-    // The browser only opens its list right after a click, so choose the headset first.
-    try { device = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x2833 }] }); }
-    catch (error) {
-      show("No headset chosen.");
-      fix.innerHTML = "<p>Was the list empty? Wake the headset, check the cable and see <a href=\"#help\">what to try</a>.</p>";
-      return;
-    }
     go.disabled = true;
-    if (goLocal) { goLocal.disabled = true; }
-    file.disabled = fileClear.disabled = true;
+    goLocal.disabled = file.disabled = fileClear.disabled = edition.disabled = true;
     try {
+      try { device = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x2833 }] }); }
+      catch (error) {
+        show("No headset chosen.");
+        fix.innerHTML = "<p>Was the list empty? Wake the headset, check the cable and see <a href=\"#help\">what to try</a>.</p>";
+        return;
+      }
+      if (session) { await session.close(); session = null; }
       if (!window.GoInstall.findAdb(device)) { throw Object.assign(new Error("no adb"), { code: "no-developer-mode" }); }
-      show(useLocal ? "Checking your local APK…" : "Getting the app…", null);
-      var release = await app(local).catch(function (error) { if (error.code) { throw error; } return null; });
+      if (!useLocal) {
+        show("Getting Free SD…", null);
+        release = await streamSD().catch(function (error) { if (error.code) { throw error; } return null; });
+      }
       if (!release) {
-        if (local) { throw Object.assign(new Error("version.json"), { code: "no-manifest" }); }
         show("This page could not fetch the app by itself.");
         fix.innerHTML = "<p><a href=\"#other\">Download a Free SD installer or the APK for SideQuest.</a></p>";
         if (pick) { pick.hidden = false; }
@@ -136,31 +189,19 @@
       play.hidden = false;
       if (byId("thanks") && release.edition === "Free SD") { byId("thanks").hidden = false; }
       if (!useLocal) { go.textContent = "Install Free SD again"; }
-    } catch (error) { explain(error); }
+      else { verified = null; goLocal.textContent = "Check file again"; }
+    } catch (error) { explain(error, useLocal); }
     finally {
       go.disabled = false;
       if (goLocal) { goLocal.disabled = false; }
-      file.disabled = fileClear.disabled = false;
+      file.disabled = fileClear.disabled = edition.disabled = false;
       byId("install-status").scrollIntoView({ block: "nearest" });
     }
   }
 
-  function showChosen() {
-    if (!fileNote) { return; }
-    if (chosen) {
-      fileNote.textContent = "Selected: " + chosen.name + " (" + Math.max(1, Math.round(chosen.size / 1e6)) + " MB). We’ll check it before installing.";
-    } else {
-      fileNote.textContent = "No local file selected.";
-    }
-    if (fileClear) { fileClear.hidden = !chosen; }
-  }
-
-  if (file) {
-    file.addEventListener("change", function () { chosen = file.files[0] || null; showChosen(); });
-  }
-  if (fileClear) {
-    fileClear.addEventListener("click", function () { chosen = null; if (file) { file.value = ""; } showChosen(); });
-  }
+  file.addEventListener("change", function () { chosen = file.files[0] || null; return checkChosen(); });
+  edition.addEventListener("change", checkChosen);
+  fileClear.addEventListener("click", function () { chosen = null; file.value = ""; return checkChosen(); });
   go.addEventListener("click", function () { return start(false); });
   if (goLocal) { goLocal.addEventListener("click", function () { return start(true); }); }
   play.addEventListener("click", async function () {

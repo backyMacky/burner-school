@@ -217,8 +217,7 @@ main { overflow-x: clip; }
 .choices .ticks { border-block: 2px solid; margin: 16px 0; padding-block: 4px; }
 .choices .ticks li::before { border-color: var(--tar); }
 .choices .later { display: inline-block; }
-.hd-product + .hd-pending { display: none; }
-.hd-pending { display: inline-block; margin-right: 10px; }
+.hd-pending { display: inline-block; padding: 8px 12px; background: var(--sun); font-weight: 800; }
 .choices p:last-child { margin-bottom: 0; }
 #editions a:focus-visible { outline-color: var(--coral); }
 
