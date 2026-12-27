@@ -75,6 +75,10 @@ Stuck? Meta's app often gets stuck with a Go. The [full guide](https://backymack
 
 ## Choose a picture set
 
+<p align="center"><a href="https://backymacky.github.io/burner-school/#editions"><img src="site/img/editions/supporter.png" width="184" alt="Supporter HD illustrated cover"> <img src="site/img/editions/paris-hd.jpg" width="327" alt="Paris Métro in HD on an Android emulator"></a></p>
+
+[Slide between SD and HD](https://backymacky.github.io/burner-school/#editions) on the Paris Métro, under the tracks in Brooklyn and inside a Minsk station. Try **2× detail** to see how the balconies and arches change. These are matched emulator captures.
+
 Free SD includes every lesson, street wall, train and spray tool. HD changes the scenery. You can install either version over the other without uninstalling the app.
 
 | Edition | Panoramas | Ground textures | Size | Get started |

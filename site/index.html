@@ -35,7 +35,7 @@
 }
 </script>
 <link rel="icon" href="img/favicon-180.png">
-<link rel="stylesheet" href="style.css?v=029cef63">
+<link rel="stylesheet" href="style.css?v=9035d7b1">
 </head>
 <body>
 <header class="top-bar"><a href="index.html"><img src="img/logo.png" alt="Burner School" width="900" height="499"></a>
@@ -69,36 +69,54 @@
 <p class="invite"><button type="button" class="plain" id="wall-share" hidden>Share the challenge</button> <button type="button" class="plain" id="wall-invite" hidden>Copy a link to this lesson</button> <a href="https://github.com/backyMacky/burner-school/discussions/3" id="wall-gallery">Show your piece on GitHub ↗</a> <span id="wall-link" role="status"></span></p>
 </div></section>
 
-<section class="band white" id="editions"><div class="in">
-<h2>Two editions. Every spot in both.</h2>
-<p class="lead">Start with Free SD. You get all 104 spots, 94 guides and 629 colours, even offline. Choose HD for finer details in the scenery.</p>
-<div class="split choices">
-<article class="card">
-<h3>Free SD</h3>
-<p>Smaller download. Every tool and lesson.</p>
-<ul class="ticks">
-<li>2048 × 1024 panoramas</li>
-<li>1024 × 1024 ground textures</li>
-</ul>
-<p class="small">Oculus Go · 0.9.4 · 94.1 MB</p>
-<p><a class="button" href="install.html">Install Free SD</a> <a class="later" href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk">Download SD APK</a></p>
-<p class="small">Use Chrome or Edge on a computer with a USB cable, or <a href="install.html#other">get a Windows, Mac or Linux installer</a>.</p>
-</article>
-<article class="card">
-<h3>Supporter HD</h3>
-<p>Sharper surroundings, from pavement to skyline.</p>
-<ul class="ticks">
-<li>63 panoramas at 4096 × 2048</li>
-<li>NYC R211 station at 2048 × 1024</li>
-<li>1536 × 1536 ground textures</li>
-</ul>
-<p class="small">Oculus Go · 0.9.4 · 180.4 MB</p>
-<p><span class="hd-pending">US$9 once · Checkout isn’t open yet</span> <a class="small" href="https://buymeacoffee.com/bloombrine/give-oculus-go-new-wall-paint">Launch news</a></p>
-<p class="small">Try Free SD on your Go first. Already have HD? <a href="install.html#local-hd">Choose your Shop ZIP or APK</a> on a computer to update over SD.</p>
-<p class="small"><a href="https://buymeacoffee.com/bloombrine">Buy me a coffee</a> to support development. A donation doesn’t include the HD download.</p>
-</article>
+<section class="band" id="editions" aria-labelledby="edition-title"><div class="in">
+<div class="edition-head">
+<div><p class="edition-kicker">Burner School &nbsp; / &nbsp; Oculus Go &nbsp; / &nbsp; 0.9.4</p>
+<h2 id="edition-title">Take a closer look.</h2></div>
+<p>Both editions give you every wall, train and lesson. HD brings out the detail in the world around your paint.</p>
 </div>
-<p class="small">Back up your work before updating. Keep SD installed to preserve your paintings. <a href="#questions">Read the FAQ</a></p>
+<div class="hd-feature">
+<figure class="scene-proof">
+<div id="scene-pair">
+<div class="scene-crop">
+<img id="scene-hd" src="img/editions/paris-hd.jpg" width="1280" height="720" alt="Paris Métro in Supporter HD" loading="lazy">
+<span class="sd-half"><img id="scene-sd" src="img/editions/paris-sd.jpg" width="1280" height="720" alt="The same Paris Métro view in Free SD" loading="lazy"></span>
+</div>
+<span class="side-label sd-label">Free SD</span><span class="side-label hd-label">Supporter HD</span>
+<span class="scene-divider" aria-hidden="true"><span>‹ ›</span></span>
+<input id="scene-split" aria-label="Compare Free SD on the left with Supporter HD on the right" aria-describedby="scene-caption" type="range" min="0" max="100" value="44">
+</div>
+<div class="scene-tools">
+<div class="scene-buttons" role="group" aria-label="Choose a scene">
+<button type="button" data-place="paris" aria-pressed="true">Paris</button>
+<button type="button" data-place="brooklyn" aria-pressed="false">Brooklyn</button>
+<button type="button" data-place="minsk" aria-pressed="false">Minsk</button>
+</div>
+<button id="scene-zoom" type="button" aria-pressed="false">2× detail</button>
+</div>
+<figcaption id="scene-caption"><strong id="scene-name" aria-live="polite">Paris Métro · Look at the balcony rails</strong>
+<span>Drag to compare. Android emulator captures. The headset view differs.</span></figcaption>
+</figure>
+
+<article class="hd-offer">
+<div class="edition-brand"><img src="img/editions/supporter.png" width="1024" height="1024" alt="" loading="lazy">
+<div><p class="edition-kicker">One-time download</p><h3>Supporter <em>HD</em></h3></div></div>
+<dl class="spec-pair">
+<div><dt>4096 × 2048</dt><dd>63 panoramas</dd></div>
+<div><dt>1536 × 1536</dt><dd>Ground textures</dd></div>
+</dl>
+<p class="small">180.4 MB · Allow 400 MB on your Go. The New York R211 station stays at 2048 × 1024.</p>
+
+<div class="hd-offer-status"><span class="hd-pending"><b>US$9</b> once · Checkout isn’t open yet</span>
+<a class="small" href="https://buymeacoffee.com/bloombrine/give-oculus-go-new-wall-paint">Launch news</a></div>
+<p class="small buyer-link">Already have HD? <a href="install.html#local-hd">Install your Shop ZIP or APK</a></p>
+</article></div>
+<article class="sd-offer"><div><h3>Free SD</h3><p class="small">94.1 MB · 2048 × 1024 panoramas · 1024 × 1024 ground</p>
+<p>All 104 spots, 94 guides and 629 colours. Play offline.</p></div>
+<div class="sd-actions"><a class="button" href="install.html">Install Free SD</a>
+<a class="small" href="https://github.com/backyMacky/burner-school/releases/latest/download/BurnerSchool-Go.apk">Download SD APK</a></div></article>
+<div class="edition-notes"><p>Try SD first on your Go. Back up your paintings and leave SD installed when updating. <a href="install.html#other">Desktop installers</a></p>
+<p><a href="https://buymeacoffee.com/bloombrine">Tip the developer</a>. A donation doesn’t include the HD download.</p></div>
 </div></section>
 
 <section class="band white" id="lessons"><div class="in">
@@ -190,5 +208,6 @@
 <script src="effects.js?v=69a72ebb"></script>
 <script src="elements.js?v=b33f8209"></script>
 <script src="wall.js?v=d112a261"></script>
+<script src="editions.js?v=3cd67a62"></script>
 </body>
 </html>

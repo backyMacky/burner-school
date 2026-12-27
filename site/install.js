@@ -93,6 +93,7 @@
   async function checkChosen() {
     var local = chosen, current = ++attempt;
     verified = null;
+    fileNote.dataset.status = local ? "checking" : "empty";
     fix.textContent = "";
     fileClear.hidden = !local;
     goLocal.textContent = "Install selected APK";
@@ -106,6 +107,7 @@
     if (byId("thanks")) { byId("thanks").hidden = true; }
     var hd = edition.value === "hd";
     function reject(code) {
+      fileNote.dataset.status = "error";
       fileNote.textContent = HELP[code][0];
       goLocal.textContent = "Check file again";
       goLocal.disabled = false;
@@ -146,6 +148,7 @@
     if (hd && !isHD) { reject("sd-for-hd"); return; }
     if (!hd && !isSD) { reject("hd-for-sd"); return; }
     verified = { bytes: bytes, edition: hd ? "Supporter HD" : "Free SD" };
+    fileNote.dataset.status = "verified";
     fileNote.textContent = "Verified " + verified.edition + " · " + local.name;
     goLocal.disabled = !navigator.usb;
     show(navigator.usb ? "Ready. Press Install selected APK to connect your Go." : "File verified. Open this page in Chrome or Edge on a computer to install.");
@@ -162,6 +165,7 @@
     if (!useLocal && chosen && !verified && goLocal.disabled) {
       // The independent Free SD action cancels a pending check, including its late result.
       ++attempt;
+      fileNote.dataset.status = "empty";
       fileNote.textContent = "File check cancelled. Check your file again before installing.";
       goLocal.textContent = "Check file again";
     }
