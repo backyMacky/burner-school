@@ -31,6 +31,8 @@
 You stand in front of a wall with the word START in outline, and you fill it in. Five lessons later
 you paint a full burner: a big, finished, full-colour piece. Then you switch the outline off and paint your own.
 
+**Bring a friend.** [Print the A4 challenge poster](https://backymacky.github.io/burner-school/img/editions/Burner-School-Challenge.pdf) or [share the phone card](https://backymacky.github.io/burner-school/img/editions/Burner-School-Challenge.png). The QR code opens the free lesson.
+
 ## Install
 
 <p align="center"><img src="docs/assets/flow.svg" alt="Five steps: developer mode, USB driver, plug in, press Install, paint" width="880"></p>
