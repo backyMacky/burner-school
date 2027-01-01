@@ -346,5 +346,59 @@
     };
   }
 
-  root.GoInstall = { install: install, newKey: newKey, findAdb: findAdb, Adb: Adb, Usb: Usb, signToken: signToken, publicKey: publicKey };
+  /* Copy a signed zip-1 expansion pack into Android/data/<pkg>/files/packs/<id>.zip atomically via .part -> mv. */
+  async function pushPackZip(device, key, bytes, pack, steps, options) {
+    options = options || {};
+    var packId = pack && String(pack.id || "");
+    var tier = pack && String(pack.tier || "");
+    if (!/^[a-z0-9_]{1,48}$/.test(packId) || (tier !== "standard" && tier !== "hd")) {
+      throw fail("wrong-file", "Invalid pack metadata");
+    }
+    var usb = new Usb(device), adb = new Adb(usb);
+    await usb.open();
+    try {
+      var info = await adb.connect(key, function () { steps("prompt"); });
+      if (!options.anyDevice && info["ro.product.device"] !== "pacific") { throw fail("not-a-go", info["ro.product.model"] || "unknown"); }
+      steps("found", info["ro.product.model"]);
+      var targets = [];
+      var candidates = ["com.burnerschool.vr", "com.burnerschool.vr.dev"];
+      for (var i = 0; i < candidates.length; i++) {
+        var pkg = candidates[i];
+        var pm = await adb.shell("pm path " + pkg).catch(function () { return ""; });
+        if (!/^package:/m.test(pm)) { continue; }
+        var dump = await adb.shell("dumpsys package " + pkg).catch(function () { return ""; });
+        var m = dump.match(/versionName=([^\s]+)/);
+        var vn = m ? m[1] : "";
+        var okTier = tier === "standard" ? /-sd$/.test(vn) : (/-hd$/.test(vn) || /-dev$/.test(vn));
+        if (okTier) { targets.push(pkg); }
+      }
+      if (!targets.length) {
+        throw fail(tier === "hd" ? "hd-missing" : "sd-missing", "No matching Burner School " + tier.toUpperCase() + " app installed on this Go");
+      }
+      for (var t = 0; t < targets.length; t++) {
+        var folder = "/sdcard/Android/data/" + targets[t] + "/files/packs";
+        var part = folder + "/" + packId + ".zip.part";
+        var dest = folder + "/" + packId + ".zip";
+        await adb.shell("mkdir -p " + folder);
+        try {
+          await adb.push(bytes, part, function (frac) { steps("copy", (t + frac) / targets.length); });
+          await adb.shell("mv " + part + " " + dest);
+        } catch (err) {
+          await adb.shell("rm -f " + part).catch(function () { /* unplugged */ });
+          throw err;
+        }
+      }
+      steps("done", targets.join(", "));
+      return {
+        targets: targets,
+        start: function (component) { return adb.shell("am start -n " + component); },
+        close: function () { return adb.close(); }
+      };
+    } catch (error) {
+      await adb.close();
+      throw error;
+    }
+  }
+
+  root.GoInstall = { install: install, pushPackZip: pushPackZip, newKey: newKey, findAdb: findAdb, Adb: Adb, Usb: Usb, signToken: signToken, publicKey: publicKey };
 })(typeof module === "object" && module.exports ? module.exports : window);

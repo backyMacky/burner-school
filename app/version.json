@@ -16,6 +16,11 @@
       "version": "2.1.1-hd",
       "size": 352298428,
       "sha256": "6bec7c5f6808bdfbc95b8d62f7e216d193614a50a9c625459dcddde9b993107d"
+    },
+    {
+      "version": "2.1.1-hd-pr74",
+      "size": 352298428,
+      "sha256": "4f2db8fc267e4a68390c6532ea74c809a80c001f98346846578cd1d62ad3cbfb"
     }
   ],
   "knownSd": [
@@ -23,6 +28,11 @@
       "version": "2.1.1-std",
       "size": 91211021,
       "sha256": "5e95057c910cc0a266d82d1e2280384e977494221b399b79aee0f5cc5162f2a1"
+    },
+    {
+      "version": "2.1.1-sd-pr74",
+      "size": 91231501,
+      "sha256": "5518ca1e0b75e71a647f304cfbd6d3da761f0d7dc53d759260d0841e6a467142"
     }
   ]
 }
