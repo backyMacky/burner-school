@@ -22,7 +22,9 @@
     "hd-for-sd": ["This is Supporter HD. You selected Free SD.", "Select Supporter HD to install this file. Nothing was installed.", "#local-hd", "Check my file"],
     "wrong-local": ["That file doesn’t match the current SD or HD release.", "Check the version and download again from the original source. For HD, use your existing order. Nothing was installed.", "#hd-help", "Find my download"],
     "read-failed": ["Couldn’t read this file.", "Save it to your computer, then select the extracted APK again. Nothing was installed.", "#local-hd", "Choose another file"],
-    "no-manifest": ["Couldn’t check your file against the current release.", "Check your internet connection and try again. Nothing was installed.", "#local-hd", "Back to your file"]
+    "no-manifest": ["Couldn’t check your file against the current release.", "Check your internet connection and try again. Nothing was installed.", "#local-hd", "Back to your file"],
+    "hd-missing": ["No Supporter HD or DEV app is installed on this Go.", "Install Burner School HD first, then copy this HD pack ZIP.", "#local-hd", "Install HD first"],
+    "sd-missing": ["No Free SD app is installed on this Go.", "Install Free SD first, then copy this SD pack ZIP.", "#step-4", "Install Free SD"]
   };
 
   function show(message, part) {
@@ -70,6 +72,13 @@
     return facts.ok ? facts.json() : null;
   }
 
+  /* The expansion with exactly this size, and this checksum once it is known. */
+  function expansion(facts, size, digest) {
+    return (Array.isArray(facts.packs) ? facts.packs : []).find(function (pack) {
+      return pack.size === size && /^[0-9a-f]{64}$/.test(pack.sha256) && (!digest || pack.sha256 === digest);
+    });
+  }
+
   async function streamSD() {
     var facts = await manifest();
     if (!facts) { return null; }
@@ -88,6 +97,63 @@
     return { bytes: bytes, edition: "Free SD" };
   }
 
+  /* Minimal read-only ZIP central directory lookup for assets/graffiti/module.json (no arbitrary extraction). */
+  async function readPackZipManifest(bytes) {
+    if (!bytes || bytes.length < 22) { return null; }
+    var view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    var eocd = -1;
+    for (var i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) { return null; }
+    var count = view.getUint16(eocd + 10, true);
+    var offset = view.getUint32(eocd + 16, true);
+    var decoder = new TextDecoder("utf-8");
+    for (var n = 0; n < count && offset + 46 <= bytes.length; n++) {
+      if (view.getUint32(offset, true) !== 0x02014b50) { return null; }
+      var method = view.getUint16(offset + 10, true);
+      var compSize = view.getUint32(offset + 20, true);
+      var nameLen = view.getUint16(offset + 28, true);
+      var extraLen = view.getUint16(offset + 30, true);
+      var commentLen = view.getUint16(offset + 32, true);
+      var localOff = view.getUint32(offset + 42, true);
+      var name = decoder.decode(bytes.subarray(offset + 46, offset + 46 + nameLen));
+      offset += 46 + nameLen + extraLen + commentLen;
+      if (name !== "assets/graffiti/module.json") { continue; }
+      if (localOff + 30 > bytes.length || view.getUint32(localOff, true) !== 0x04034b50) { return null; }
+      var lNameLen = view.getUint16(localOff + 26, true);
+      var lExtraLen = view.getUint16(localOff + 28, true);
+      var start = localOff + 30 + lNameLen + lExtraLen;
+      if (compSize > 1024 * 1024 || start + compSize > bytes.length) { return null; }
+      var raw = bytes.subarray(start, start + compSize);
+      var jsonBytes = raw;
+      if (method === 8) {
+        if (typeof DecompressionStream === "undefined") { return null; }
+        var ds = new DecompressionStream("deflate-raw");
+        var w = ds.writable.getWriter();
+        w.write(raw);
+        w.close();
+        jsonBytes = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      } else if (method !== 0) {
+        return null;
+      }
+      var manifest = JSON.parse(decoder.decode(jsonBytes));
+      if (manifest && manifest.api === 1 && manifest.format === "zip-1" &&
+          manifest.base === "com.burnerschool.vr" &&
+          /^[a-z0-9_]{1,48}$/.test(String(manifest.id || "")) &&
+          (manifest.tier === "standard" || manifest.tier === "hd")) {
+        return {
+          id: String(manifest.id),
+          tier: String(manifest.tier),
+          label: String(manifest.label || manifest.id),
+          versionCode: Number(manifest.versionCode) || 1
+        };
+      }
+      return null;
+    }
+    return null;
+  }
+
   // Hash before the Install click. A slow disk or network could consume the browser's
   // short user activation window if we did this between the click and requestDevice.
   async function checkChosen() {
@@ -100,7 +166,7 @@
     goLocal.disabled = !navigator.usb;
     if (!local) {
       fileNote.textContent = "No local file selected.";
-      show("Choose your HD ZIP or an APK, or install Free SD from the web.");
+      show("Choose your HD ZIP, pack ZIP or an APK, or install Free SD from the web.");
       return;
     }
     play.hidden = true;
@@ -114,14 +180,42 @@
       explain({ code: code });
     }
     var zip = /\.zip$/i.test(local.name), info = file.dataset || {};
-    if (zip && (!local.size || local.size !== Number(info.zipSize))) { reject("zip"); return; }
+    var isShopZip = zip && local.size && local.size === Number(info.zipSize);
+    if (zip && !isShopZip) {
+      // Allow signed zip-1 expansion packs to be copied into Android/data/<pkg>/files/packs/.
+      var zBytes, packMeta;
+      try {
+        zBytes = new Uint8Array(await local.arrayBuffer());
+        packMeta = await readPackZipManifest(zBytes);
+      } catch (err) {
+        packMeta = null;
+      }
+      if (current !== attempt) { return; }
+      if (!packMeta) { reject("zip"); return; }
+      if (hd && packMeta.tier !== "hd") { reject("sd-for-hd"); return; }
+      if (!hd && packMeta.tier !== "standard") { reject("hd-for-sd"); return; }
+      verified = {
+        bytes: zBytes,
+        edition: "pack " + packMeta.label + " (" + packMeta.tier.toUpperCase() + ")",
+        pack: true,
+        packZip: true,
+        packMeta: packMeta
+      };
+      fileNote.dataset.status = "verified";
+      fileNote.textContent = "Ready pack ZIP · " + packMeta.label + " v" + packMeta.versionCode + " (" + packMeta.tier.toUpperCase() + ")";
+      goLocal.textContent = "Copy pack ZIP to Go";
+      goLocal.disabled = !navigator.usb;
+      show(navigator.usb ? "Ready. Press Copy pack ZIP to Go. The headset verifies its signature on restart." : "Pack ZIP ready. Open this page in Chrome or Edge on a computer to copy.");
+      return;
+    }
     goLocal.disabled = true;
     fileNote.textContent = "Checking " + local.name + " on this computer…";
     show("Checking the current release…", null);
     var facts = await manifest().catch(function () { return null; });
     if (current !== attempt) { return; }
-    if (!facts || !((hd || zip) ? facts.hdSha256 : facts.sha256)) { reject("no-manifest"); return; }
-    if (!zip && (!local.size || (local.size !== facts.hdSizeBytes && local.size !== facts.size))) { reject("wrong-local"); return; }
+    var known = facts && !zip && local.size && expansion(facts, local.size);
+    if (!facts || (!known && !((hd || zip) ? facts.hdSha256 : facts.sha256))) { reject("no-manifest"); return; }
+    if (!zip && !known && (!local.size || (local.size !== facts.hdSizeBytes && local.size !== facts.size))) { reject("wrong-local"); return; }
     var bytes, digest;
     try {
       bytes = new Uint8Array(await local.arrayBuffer());
@@ -142,12 +236,16 @@
       return;
     }
     if (current !== attempt) { return; }
+    // An expansion is its own small app. It goes next to SD or HD and replaces neither.
+    var pack = !zip && expansion(facts, bytes.length, digest);
     var isHD = bytes.length === facts.hdSizeBytes && digest === facts.hdSha256;
     var isSD = !zip && bytes.length === facts.size && digest === facts.sha256;
-    if (!isHD && !isSD) { reject("wrong-local"); return; }
-    if (hd && !isHD) { reject("sd-for-hd"); return; }
-    if (!hd && !isSD) { reject("hd-for-sd"); return; }
-    verified = { bytes: bytes, edition: hd ? "Supporter HD" : "Free SD" };
+    if (!pack) {
+      if (!isHD && !isSD) { reject("wrong-local"); return; }
+      if (hd && !isHD) { reject("sd-for-hd"); return; }
+      if (!hd && !isSD) { reject("hd-for-sd"); return; }
+    }
+    verified = { bytes: bytes, edition: pack ? "expansion " + pack.label : hd ? "Supporter HD" : "Free SD", pack: !!pack };
     fileNote.dataset.status = "verified";
     fileNote.textContent = "Verified " + verified.edition + " · " + local.name;
     goLocal.disabled = !navigator.usb;
@@ -195,14 +293,24 @@
         return;
       }
       show("Connecting…", null);
-      session = await window.GoInstall.install(device, await key(), release.bytes, function (step, value) {
-        if (step === "prompt") { show("Put the headset on now. Tick \"Always allow from this computer\" and choose OK.", null); }
-        if (step === "found") { show("Connected. Copying the app…", 0); }
-        if (step === "copy") { show("Copying to the headset: " + Math.round(value * 100) + "%. Leave the cable in.", value); }
-        if (step === "install") { show("Almost there: the headset is installing it…", null); }
-      });
-      show("Done. Burner School " + release.edition + " is on your Oculus Go.", 1);
-      play.hidden = false;
+      if (release.packZip) {
+        session = await window.GoInstall.pushPackZip(device, await key(), release.bytes, release.packMeta, function (step, value) {
+          if (step === "prompt") { show("Put the headset on now. Tick \"Always allow from this computer\" and choose OK.", null); }
+          if (step === "found") { show("Connected. Copying expansion ZIP…", 0); }
+          if (step === "copy") { show("Copying pack ZIP: " + Math.round(value * 100) + "%. Leave the cable in.", value); }
+        });
+        show("Done. Copied " + release.packMeta.label + " ZIP to your Go. Close Burner School and start it twice to verify and open it.", 1);
+      } else {
+        session = await window.GoInstall.install(device, await key(), release.bytes, function (step, value) {
+          if (step === "prompt") { show("Put the headset on now. Tick \"Always allow from this computer\" and choose OK.", null); }
+          if (step === "found") { show("Connected. Copying the app…", 0); }
+          if (step === "copy") { show("Copying to the headset: " + Math.round(value * 100) + "%. Leave the cable in.", value); }
+          if (step === "install") { show("Almost there: the headset is installing it…", null); }
+        });
+        show("Done. Burner School " + release.edition + " is on your Oculus Go." +
+          (release.pack ? " Close Burner School completely and open it again to see the new places." : ""), 1);
+      }
+      play.hidden = !!release.pack;
       if (byId("thanks") && release.edition === "Free SD") { byId("thanks").hidden = false; }
       if (!useLocal) { go.textContent = "Install Free SD again"; }
       else { verified = null; goLocal.textContent = "Check file again"; }
