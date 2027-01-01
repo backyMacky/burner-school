@@ -708,7 +708,12 @@
   }
 
   function refreshDoctor(rawPrompt) {
-    var res = scorePrompt(rawPrompt, state.assetType);
+    // Score the subject TOGETHER with selected mood/style/surface modifiers so active chips count honestly!
+    var m = findById(MOODS, state.mood);
+    var st = findById(STYLES, state.style);
+    var sf = findById(SURFACES, state.surface);
+    var scoredText = [rawPrompt, m && m.phrase, st && st.phrase, sf && sf.phrase].filter(Boolean).join(", ");
+    var res = scorePrompt(scoredText, state.assetType);
     byId("nb-score-num").textContent = res.score + " / 100";
     var fill = byId("nb-score-fill");
     fill.style.width = res.score + "%";
@@ -1268,7 +1273,7 @@
       var raw = byId("nb-prompt").value.trim();
       if (!raw) { setStatusEl(byId("nb-status"), "Enter a subject prompt before saving.", "err"); return; }
       var spec = ASSET_SPECS[state.assetType];
-      var sc = scorePrompt(raw, state.assetType).score;
+      var sc = refreshDoctor(raw).score;
       var saved = await addItemToLibrary({
         title: byId("nb-title").value.trim() || spec.presets[0].name,
         type: state.assetType,
@@ -1313,7 +1318,7 @@
           filename: baseName + "_" + r.label.toLowerCase().replace(/[^a-z0-9]+/g, "_") + ".png",
           collectionId: "col_queue",
           tags: parseTags(byId("nb-tags").value).concat(["variation"]),
-          score: scorePrompt(raw, state.assetType).score
+          score: scorePrompt([raw, (findById(MOODS, r.mood || state.mood) || {}).phrase, (findById(STYLES, r.style || state.style) || {}).phrase, (findById(SURFACES, r.surf || state.surface) || {}).phrase].filter(Boolean).join(", "), state.assetType).score
         });
       }
       setStatusEl(byId("nb-status"), "Queued 3 smart variations into \"Queued\". Open Library & Organizer to edit or export.", "ok");
