@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nano Banana Studio (HD Only): Burner School</title>
+<meta name="description" content="HD-exclusive IQ100 prompt studio, asset organizer, and BYO-key Gemini Nano Banana 3 generator for Burner School Supporter HD owners.">
+<link rel="icon" href="img/favicon-180.png">
+<link rel="stylesheet" href="style.css?v=3b4d50ab">
+<style>
+  .nb-hero { border-bottom: 4px solid var(--tar); }
+  .nb-kicker { display: inline-block; background: var(--tar); color: var(--sun); font: 800 12px/1.2 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 6px 10px; margin: 0 0 14px; }
+  .nb-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .nb-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 2.5px solid var(--tar); font: 800 12px/1.1 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; background: #fff; color: var(--tar); }
+  .nb-pill.hd { background: var(--coral); color: var(--tar); }
+  .nb-pill.ok { background: var(--teal); color: #fff; }
+  .nb-pill.sun { background: var(--sun); color: var(--tar); }
+  .nb-pill.tar { background: var(--tar); color: var(--sun); }
+  .nb-trust { background: #fff; border: 4px solid var(--tar); box-shadow: 6px 6px 0 var(--tar); padding: 18px 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 18px; align-items: start; margin-top: 22px; }
+  .nb-trust-mark { width: 44px; height: 44px; display: grid; place-items: center; background: var(--teal); color: #fff; border: 3px solid var(--tar); font: 900 20px/1 system-ui, sans-serif; }
+  .nb-trust h2 { font-size: 20px; margin: 0 0 6px; }
+  .nb-trust p { margin: 0; font-size: 15px; max-width: none; }
+
+  /* HD Gate */
+  .nb-gate-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; align-items: start; }
+  .nb-drop { border: 3px dashed var(--tar); background: #fff8df; padding: 22px; text-align: center; cursor: pointer; display: flex; flex-direction: column; gap: 10px; align-items: center; margin: 14px 0; transition: background 120ms ease; }
+  .nb-drop:hover, .nb-drop.drag { background: var(--sun); }
+  .nb-drop input { display: none; }
+  .nb-drop strong { font-size: 18px; }
+  .nb-gate-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+  .nb-gate-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15px; }
+  .nb-gate-num { width: 26px; height: 26px; background: var(--tar); color: var(--sun); display: grid; place-items: center; font: 900 13px/1 system-ui, sans-serif; flex-shrink: 0; }
+  .nb-compare { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  .nb-compare th, .nb-compare td { border: 2px solid var(--tar); padding: 8px 10px; text-align: left; }
+  .nb-compare th { background: var(--tar); color: var(--sun); }
+  .nb-compare tr:nth-child(even) td { background: #f8f5ec; }
+
+  /* Tabs */
+  .nb-tabs-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; border-bottom: 4px solid var(--tar); padding-bottom: 12px; }
+  .nb-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nb-tab { font: 800 14px/1.1 inherit; padding: 11px 16px; border: 3px solid var(--tar); background: #fff; color: var(--tar); cursor: pointer; }
+  .nb-tab:hover { background: #fff4cf; }
+  .nb-tab[aria-selected="true"] { background: var(--tar); color: var(--sun); }
+  .nb-tab-count { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 11px; background: var(--coral); color: var(--tar); border: 1.5px solid var(--tar); }
+
+  /* Studio Grid */
+  .nb-studio { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 24px 28px; align-items: start; }
+  .nb-card { background: #fff; border: 4px solid var(--tar); padding: 20px; }
+  .nb-card + .nb-card { margin-top: 20px; }
+  .nb-card.sun { background: var(--sun); }
+  .nb-card.tar { background: var(--tar); color: #fff; }
+  .nb-card.paper { background: #f8f5ec; }
+  .nb-step { display: inline-block; background: var(--coral); color: var(--tar); border: 2px solid var(--tar); font: 800 11px/1.2 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; margin: 0 0 10px; }
+  .nb-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin: 0 0 16px; }
+  .nb-type { font: inherit; font-weight: 700; font-size: 15px; line-height: 1.2; text-align: left; min-height: 56px; padding: 9px 11px; border: 3px solid var(--tar); background: #fff; color: var(--tar); cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; }
+  .nb-type span { font-size: 11.5px; font-weight: 600; opacity: .82; }
+  .nb-type:hover { background: #fff4cf; }
+  .nb-type[aria-pressed="true"] { background: var(--sun); box-shadow: inset 0 0 0 2px var(--tar); }
+  .nb-presets { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 14px; }
+  .nb-chip { font: 700 13px/1.1 inherit; padding: 7px 10px; min-height: 36px; border: 2px solid var(--tar); background: #f8f5ec; color: var(--tar); cursor: pointer; }
+  .nb-chip:hover { background: #d6f1ec; }
+  .nb-chip[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--tar); }
+  .nb-chip.sm { font-size: 12px; padding: 5px 8px; min-height: 30px; }
+  .nb-chip.warn { background: #ffe3de; border-color: #b3261e; color: #701410; }
+  .nb-chip:focus-visible, .nb-type:focus-visible, .nb-tab:focus-visible, .nb-field input:focus-visible, .nb-field select:focus-visible, .nb-field textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+  .nb-field { margin-bottom: 14px; }
+  .nb-field label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+  .nb-field textarea, .nb-field input, .nb-field select { width: 100%; font: inherit; font-size: 15px; color: var(--tar); background: #fff; border: 3px solid var(--tar); border-radius: 0; padding: 9px 11px; }
+  .nb-field textarea { min-height: 86px; resize: vertical; }
+  .nb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .nb-key-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: stretch; }
+  .nb-key-row .button { margin: 0; padding: 9px 12px; white-space: nowrap; }
+
+  /* IQ100 Prompt Doctor */
+  .nb-doctor { border: 3px solid var(--tar); background: #f8f5ec; padding: 12px 14px; margin: 10px 0 16px; }
+  .nb-doc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .nb-score-num { font: 900 20px/1 "Dela Gothic One", "Arial Black", system-ui, sans-serif; }
+  .nb-score-bar { width: 100%; height: 12px; border: 2px solid var(--tar); background: #fff; overflow: hidden; margin-bottom: 8px; }
+  .nb-score-fill { height: 100%; background: var(--teal); transition: width 150ms ease, background 150ms ease; }
+  .nb-doc-tips { margin: 0; padding-left: 18px; font-size: 13px; display: grid; gap: 3px; }
+  .nb-doc-tips li.warn { color: #8c1d18; font-weight: 700; }
+
+  .nb-mod-group { margin: 8px 0 12px; }
+  .nb-mod-label { font: 800 12px/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 6px; color: #3a3d45; }
+  .nb-check { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; margin: 6px 0 12px; cursor: pointer; }
+  .nb-check input { width: 20px; height: 20px; accent-color: var(--teal); flex-shrink: 0; }
+  .nb-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .nb-actions .button { margin: 0; padding: 10px 14px; font-size: 14px; }
+  .nb-primary { background: var(--coral); color: var(--tar); border-color: var(--tar); }
+  .nb-primary:hover { background: var(--tar); color: #fff; }
+  .nb-btn-sm { padding: 6px 10px; font: 700 12.5px/1.1 inherit; border: 2px solid var(--tar); background: #fff; color: var(--tar); cursor: pointer; }
+  .nb-btn-sm:hover { background: var(--sun); }
+  .nb-btn-sm.danger:hover { background: #fdecea; color: #701410; }
+  .nb-btn-sm.teal { background: var(--teal); color: #fff; }
+
+  .nb-preview-box { border: 3px solid var(--tar); min-height: 270px; display: grid; place-items: center; padding: 14px; margin: 12px 0; overflow: hidden; background: repeating-conic-gradient(#ece8dc 0% 25%, #ffffff 0% 50%) 50% / 20px 20px; }
+  .nb-preview-box.mode-dark { background: #0c0d10; }
+  .nb-preview-box.mode-photo { background: #1c1e24; }
+  .nb-preview-box.drag { outline: 4px solid var(--teal); outline-offset: -6px; }
+  .nb-preview-box canvas { display: block; max-width: 100%; max-height: 440px; width: auto; height: auto; }
+  .nb-empty { text-align: center; padding: 20px 14px; max-width: 34ch; font-weight: 600; color: var(--tar); background: rgba(255, 255, 255, .94); border: 2px solid var(--tar); font-size: 14px; }
+  .nb-preview-box.mode-dark .nb-empty, .nb-preview-box.mode-photo .nb-empty { background: rgba(23, 24, 28, .92); color: #fff; border-color: var(--sun); }
+
+  .nb-status { font-size: 14.5px; font-weight: 600; margin: 10px 0 0; min-height: 22px; padding: 9px 12px; border: 2px solid var(--tar); background: #f8f5ec; color: var(--tar); }
+  .nb-status.ok { border-color: var(--teal); background: #e6f6f3; }
+  .nb-status.err { border-color: #b3261e; background: #fdecea; color: #701410; }
+  .nb-status.busy { border-color: var(--tar); background: var(--sun); }
+  .nb-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12.5px; font-weight: 700; margin: 8px 0 0; }
+  .nb-meta span { background: #f1eee4; border: 2px solid var(--tar); padding: 3px 7px; }
+  .nb-prompt-box { font: 13px/1.48 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f8f5ec; border: 2px solid var(--tar); color: var(--tar); padding: 11px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; }
+  .nb-cli-box { font: 12.5px/1.48 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0e0f12; border: 2px solid var(--sun); color: #fff; padding: 12px; margin: 8px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; }
+  .nb-note { font-size: 13.5px; margin: 6px 0 0; max-width: none; }
+  .nb-hint { font-size: 13px; margin: 4px 0 0; opacity: .88; max-width: none; }
+
+  /* Organizer */
+  .nb-org { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .nb-side { border: 4px solid var(--tar); background: #f8f5ec; padding: 14px; }
+  .nb-side h3 { font-size: 16px; margin: 0 0 8px; }
+  .nb-col-list { display: grid; gap: 5px; margin: 8px 0 14px; }
+  .nb-col-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 9px; border: 2px solid var(--tar); background: #fff; color: var(--tar); font: 700 13px/1.2 inherit; cursor: pointer; text-align: left; }
+  .nb-col-btn[aria-pressed="true"] { background: var(--tar); color: var(--sun); }
+  .nb-col-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  .nb-col-add input { font: inherit; font-size: 13px; border: 2px solid var(--tar); padding: 6px 8px; }
+  .nb-org-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; padding: 12px; border: 3px solid var(--tar); background: #f8f5ec; }
+  .nb-org-bar input, .nb-org-bar select { font: inherit; font-size: 13.5px; border: 2px solid var(--tar); background: #fff; padding: 6px 9px; }
+  .nb-org-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+  .nb-item { border: 3px solid var(--tar); background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+  .nb-item-thumb { aspect-ratio: 16 / 10; display: grid; place-items: center; border-bottom: 2.5px solid var(--tar); background: repeating-conic-gradient(#ece8dc 0% 25%, #fff 0% 50%) 50% / 16px 16px; overflow: hidden; padding: 6px; }
+  .nb-item-thumb.mode-dark { background: #0c0d10; }
+  .nb-item-thumb.mode-photo { background: #1c1e24; padding: 0; }
+  .nb-item-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .nb-item-thumb.mode-photo img { object-fit: cover; }
+  .nb-item-placeholder { font: 800 12px/1.2 ui-monospace, monospace; color: var(--tar); background: rgba(255,255,255,.92); border: 2px solid var(--tar); padding: 5px 8px; }
+  .nb-item-body { padding: 10px 12px; display: grid; gap: 6px; flex: 1; align-content: start; }
+  .nb-item-head { display: flex; justify-content: space-between; align-items: start; gap: 6px; }
+  .nb-item-title { font-weight: 800; font-size: 14.5px; line-height: 1.2; overflow-wrap: anywhere; }
+  .nb-item-sub { font: 600 11.5px/1.3 ui-monospace, Consolas, monospace; color: #474a53; overflow-wrap: anywhere; }
+  .nb-item-prompt { font-size: 12.5px; line-height: 1.35; color: #2a2d34; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .nb-item-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .nb-tag { background: #eef8f6; border: 1.5px solid var(--tar); padding: 1px 6px; font: 700 11px/1.3 inherit; }
+  .nb-item-acts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+
+  /* Pack builder */
+  .nb-tree-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .nb-folder { border: 3px solid var(--tar); background: #f8f5ec; padding: 12px; }
+  .nb-folder h4 { margin: 0 0 8px; font: 800 14px/1.2 ui-monospace, Consolas, monospace; display: flex; justify-content: space-between; }
+  .nb-folder ul { margin: 0; padding-left: 18px; font-size: 13px; display: grid; gap: 3px; }
+  .nb-hist-list { display: grid; gap: 6px; margin-top: 10px; }
+  .nb-hist-btn { text-align: left; border: 2px solid var(--tar); background: #fff; padding: 8px 10px; cursor: pointer; font: 600 12.5px/1.3 inherit; }
+  .nb-hist-btn:hover { background: #fff4cf; }
+
+  /* Edit Modal */
+  .nb-dialog { padding: 0; border: 4px solid var(--tar); box-shadow: 8px 8px 0 var(--tar); max-width: min(94vw, 580px); width: 100%; background: #fff; color: var(--tar); }
+  .nb-dialog::backdrop { background: rgba(23, 24, 28, .75); }
+  .nb-dialog-head { background: var(--sun); border-bottom: 3px solid var(--tar); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .nb-dialog-body { padding: 16px; }
+
+  @media (max-width: 960px) {
+    .nb-studio, .nb-gate-wrap, .nb-org { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .nb-trust, .nb-key-row { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="top-bar">
+  <a href="index.html"><img src="img/logo.png" alt="Burner School" width="900" height="499"></a>
+  <nav>
+    <a class="wide" href="index.html">Home</a>
+    <a class="wide" href="install.html">Install</a>
+    <a class="wide" href="support.html">Controls</a>
+    <a class="button" href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main>
+  <section class="band nb-hero">
+    <div class="in">
+      <p class="nb-kicker">Supporter HD Exclusive &nbsp;/&nbsp; IQ100 Prompt Studio &nbsp;/&nbsp; BYO-Key</p>
+      <h1>Nano Banana Studio for Burner School HD</h1>
+      <p class="lead">Build cleaner stencils, street props, 4K-ready panoramas, seamless wall tiles, FX maps, and spray caps. Score and boost prompts, organize collections locally, and export ready-to-render pack blueprints.</p>
+      <div class="nb-badges">
+        <span class="nb-pill hd">HD Edition Required</span>
+        <span class="nb-pill sun">IQ100 Prompt Doctor</span>
+        <span class="nb-pill tar">36 Starter Blueprints</span>
+        <span class="nb-pill ok" id="nb-hd-badge" hidden>HD Verified</span>
+        <button type="button" class="nb-btn-sm" id="nb-lock-hd" hidden>Lock / switch HD file</button>
+      </div>
+      <div class="nb-trust" role="note" aria-label="Privacy and API key notice">
+        <div class="nb-trust-mark" aria-hidden="true">K</div>
+        <div>
+          <h2>API key stays in RAM. Library stays on your computer. Zero server relay.</h2>
+          <p>Your Gemini key lives strictly in this tab&rsquo;s memory, is wiped on reload or <strong>Clear key</strong>, and is sent only in the <code>x-goog-api-key</code> header to Google&rsquo;s <code>generativelanguage.googleapis.com/v1beta</code> endpoint when you click <strong>Generate with Nano Banana</strong>. Your saved prompts, collections, and PNGs stay in local browser IndexedDB with automatic key-redaction guards &mdash; zero cookies, zero tracking, zero uploads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HD-ONLY GATE (shown until Supporter HD APK/ZIP is verified via local SHA-256) -->
+  <section class="band white" id="nb-gate">
+    <div class="in nb-gate-wrap">
+      <div class="nb-card">
+        <p class="nb-step">HD Access Check &mdash; 100% Local Verification</p>
+        <h2>Verify your Burner School HD copy to unlock the studio</h2>
+        <p>Free SD includes all 104 spots, 94 guides, and 629 colors offline. <strong>Nano Banana Studio</strong> (IQ100 Prompt Lab, Collection Organizer, Local Cutout Processor &amp; BYO-Key Generator) is reserved exclusively for <strong>Supporter HD</strong> owners.</p>
+
+        <label class="nb-drop" id="nb-hd-drop" for="nb-hd-file">
+          <input type="file" id="nb-hd-file" accept=".apk,.zip">
+          <strong>Choose or drop your Supporter HD APK or Shop ZIP</strong>
+          <span class="small">Checked locally in your browser with SHA-256 against <code>app/version.json</code>. Nothing is uploaded.</span>
+        </label>
+
+        <p class="nb-status" id="nb-gate-status" role="status" aria-live="polite">Locked. Select your Supporter HD .apk or original Shop .zip to unlock.</p>
+
+        <div class="nb-actions" style="margin-top:14px;">
+          <a class="button sun" href="install.html#local-hd">Install my HD file</a>
+          <a class="button light" href="index.html#editions">Compare Free SD vs Supporter HD</a>
+        </div>
+
+        <details style="margin-top:14px;">
+          <summary style="font-weight:700; cursor:pointer;">Why verify with my APK/ZIP? (No account needed)</summary>
+          <p class="small">Burner School has no logins, no license servers, and no tracking. Your browser computes the SHA-256 checksum of your own HD file on your computer and matches it against the public release hashes in <code>app/version.json</code>. Free SD APKs are rejected with a clear notice; valid Supporter HD releases (including 0.9.4 Shop ZIP/APK and newer listed HD builds) unlock immediately.</p>
+        </details>
+      </div>
+
+      <div>
+        <div class="nb-card sun">
+          <p class="nb-step">What unlocks inside</p>
+          <ul class="nb-gate-list">
+            <li><span class="nb-gate-num">1</span><div><strong>IQ100 Prompt Doctor</strong> &mdash; live 0&ndash;100 score, conflict detector, 21 clickable lighting/style/surface modifiers, and one-click Boost.</div></li>
+            <li><span class="nb-gate-num">2</span><div><strong>36 Curated Blueprints</strong> &mdash; stencils, yard props, famous &amp; travel 4K views, PBR wall tiles, FX maps, and spray caps.</div></li>
+            <li><span class="nb-gate-num">3</span><div><strong>Collection Organizer</strong> &mdash; folders, tags, favorites, notes, reordering, drag-drop local PNG cutouts, remixing, and +3 smart variation queueing.</div></li>
+            <li><span class="nb-gate-num">4</span><div><strong>Pack Blueprint Export</strong> &mdash; grouped <code>assets/graffiti/</code> layout + batch CLI JSON ready for <code>scripts/gemini_asset_gen.py batch-library</code>.</div></li>
+          </ul>
+        </div>
+        <div class="nb-card">
+          <h3>Free SD vs Supporter HD</h3>
+          <table class="nb-compare">
+            <thead><tr><th>Feature</th><th>Free SD</th><th>Supporter HD</th></tr></thead>
+            <tbody>
+              <tr><td>104 spots, 94 guides, 629 colors</td><td>Included</td><td>Included</td></tr>
+              <tr><td>Panorama &amp; ground resolution</td><td>2K / 1K</td><td>4K / 1.5K</td></tr>
+              <tr><td>Nano Banana Studio (web + pack)</td><td>Locked</td><td><strong>Unlocked</strong></td></tr>
+              <tr><td>App INTERNET permission</td><td>None (0.9.4)</td><td><strong>Zero</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNLOCKED STUDIO WORKSPACE -->
+  <section class="band white" id="nb-workspace" hidden>
+    <div class="in">
+      <div class="nb-tabs-bar">
+        <div class="nb-tabs" role="tablist" aria-label="Studio workspace views">
+          <button type="button" class="nb-tab" role="tab" data-tab="compose" aria-selected="true">1. Compose &amp; Generate</button>
+          <button type="button" class="nb-tab" role="tab" data-tab="library" aria-selected="false">2. Library &amp; Organizer <span class="nb-tab-count" id="nb-count-badge">0</span></button>
+          <button type="button" class="nb-tab" role="tab" data-tab="pack" aria-selected="false">3. Pack Builder &amp; History</button>
+        </div>
+        <div class="nb-actions" style="margin:0;">
+          <label class="small" style="display:flex; align-items:center; gap:6px; font-weight:700;">
+            Save into:
+            <select id="nb-active-col" aria-label="Active collection"></select>
+          </label>
+        </div>
+      </div>
+
+      <!-- TAB 1: COMPOSE & GENERATE -->
+      <div id="tab-compose" class="nb-studio">
+        <div class="nb-card">
+          <p class="nb-step">1. Pick asset type &amp; starter blueprint</p>
+          <div class="nb-types" id="nb-types" role="group" aria-label="Asset type">
+            <button type="button" class="nb-type" data-type="template" aria-pressed="true">Stencil<span>Transparent 1:1 outline</span></button>
+            <button type="button" class="nb-type" data-type="prop" aria-pressed="false">Prop cutout<span>White bg, flood-fill alpha</span></button>
+            <button type="button" class="nb-type" data-type="location" aria-pressed="false">Famous/Travel 4K view<span>Wide 16:9 equirectangular</span></button>
+            <button type="button" class="nb-type" data-type="surface" aria-pressed="false">Wall surface<span>Seamless orthographic tile</span></button>
+            <button type="button" class="nb-type" data-type="fx" aria-pressed="false">FX map<span>Black-bg overlay / normal</span></button>
+            <button type="button" class="nb-type" data-type="cap" aria-pressed="false">Spray cap<span>White-on-black nozzle dab</span></button>
+          </div>
+
+          <p class="nb-mod-label">Starter blueprints (click to load)</p>
+          <div class="nb-presets" id="nb-presets" role="group" aria-label="Starter blueprint prompts"></div>
+
+          <div class="nb-field">
+            <label for="nb-prompt">
+              <span>Subject prompt</span>
+              <button type="button" class="nb-btn-sm teal" id="nb-boost">Boost to IQ100</button>
+            </label>
+            <textarea id="nb-prompt" maxlength="4000" placeholder="Describe the stencil, street prop, view, wall texture, FX map, or spray cap burst..."></textarea>
+            <p class="nb-hint" id="nb-type-note"></p>
+          </div>
+
+          <!-- IQ100 Prompt Doctor -->
+          <div class="nb-doctor" aria-live="polite">
+            <div class="nb-doc-head">
+              <strong>IQ100 Prompt Doctor</strong>
+              <span class="nb-score-num" id="nb-score-num">0 / 100</span>
+            </div>
+            <div class="nb-score-bar"><div class="nb-score-fill" id="nb-score-fill" style="width:0%;"></div></div>
+            <ul class="nb-doc-tips" id="nb-doc-tips"></ul>
+          </div>
+
+          <!-- Smart Modifier Chips -->
+          <div class="nb-mod-group">
+            <p class="nb-mod-label">Lighting / Time mood (optional)</p>
+            <div class="nb-presets" id="nb-mods-mood" style="margin:0;"></div>
+          </div>
+          <div class="nb-mod-group">
+            <p class="nb-mod-label">Visual style / Era (optional)</p>
+            <div class="nb-presets" id="nb-mods-style" style="margin:0;"></div>
+          </div>
+          <div class="nb-mod-group">
+            <p class="nb-mod-label">Surface / Weather cue (optional)</p>
+            <div class="nb-presets" id="nb-mods-surface" style="margin:0;"></div>
+          </div>
+
+          <div class="nb-row">
+            <div class="nb-field">
+              <label for="nb-title">Item title (for Library)</label>
+              <input id="nb-title" type="text" maxlength="100" placeholder="e.g. Wildstyle Dragon">
+            </div>
+            <div class="nb-field">
+              <label for="nb-filename">Output filename (.png)</label>
+              <input id="nb-filename" type="text" autocomplete="off" spellcheck="false" value="dragon_stencil.png">
+            </div>
+          </div>
+
+          <div class="nb-row">
+            <div class="nb-field">
+              <label for="nb-tags">Tags (comma-separated)</label>
+              <input id="nb-tags" type="text" maxlength="200" placeholder="night, tokyo, crew, v1">
+            </div>
+            <div class="nb-field">
+              <label for="nb-negative">Extra &ldquo;Avoid:&rdquo; guardrails</label>
+              <input id="nb-negative" type="text" maxlength="300" placeholder="blur, extra limbs, cars">
+            </div>
+          </div>
+
+          <div class="nb-row">
+            <div class="nb-field">
+              <label for="nb-model">Model</label>
+              <select id="nb-model">
+                <option value="gemini-nano-banana-3" selected>gemini-nano-banana-3</option>
+                <option value="gemini-nano-banana-2.1">gemini-nano-banana-2.1</option>
+              </select>
+            </div>
+            <div class="nb-field">
+              <label for="nb-fallback">503 fallback model</label>
+              <select id="nb-fallback">
+                <option value="gemini-nano-banana-2.1" selected>gemini-nano-banana-2.1</option>
+                <option value="">None</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="nb-step">2. Optional: paste your own Gemini API key</p>
+          <div class="nb-field">
+            <label for="nb-api-key">GEMINI_API_KEY (masked, RAM only, never saved)</label>
+            <div class="nb-key-row">
+              <input id="nb-api-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Optional &mdash; leave blank to organize prompts or run CLI">
+              <button type="button" class="button light" id="nb-toggle-key" aria-pressed="false">Show</button>
+              <button type="button" class="button light" id="nb-clear-key">Clear key</button>
+            </div>
+          </div>
+
+          <label class="nb-check">
+            <input type="checkbox" id="nb-cutout" checked>
+            <span id="nb-cutout-label">Auto-process alpha on canvas (paper key-out for stencils, border flood-fill for props)</span>
+          </label>
+          <label class="nb-check">
+            <input type="checkbox" id="nb-autosave" checked>
+            <span>Auto-save generated PNGs straight into my active Library collection</span>
+          </label>
+
+          <div class="nb-actions">
+            <button type="button" class="button nb-primary" id="nb-generate">Generate with Nano Banana</button>
+            <button type="button" class="button sun" id="nb-save-item">Save to Library</button>
+            <button type="button" class="button light" id="nb-queue-vars">+3 Variations to Queue</button>
+            <button type="button" class="button light" id="nb-download" disabled>Download PNG</button>
+          </div>
+
+          <p class="nb-status" id="nb-status" role="status" aria-live="polite">HD Studio ready. Score your prompt, save recipes to collections, drop a local PNG, or generate directly.</p>
+        </div>
+
+        <div>
+          <div class="nb-card">
+            <p class="nb-step">Preview, local cutout &amp; PNG export</p>
+            <div class="nb-preview-box" id="nb-preview-box">
+              <p class="nb-empty" id="nb-empty">Generate an image or drag &amp; drop any local PNG / JPG / WEBP here to auto-cutout and organize.</p>
+              <canvas id="nb-canvas" hidden aria-label="Generated asset preview canvas"></canvas>
+            </div>
+            <div class="nb-actions" style="margin:6px 0 8px;">
+              <label class="nb-btn-sm" for="nb-local-img" style="cursor:pointer;">Load local PNG/JPG/WEBP</label>
+              <input id="nb-local-img" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button type="button" class="nb-btn-sm" id="nb-clear-canvas">Clear preview</button>
+            </div>
+            <div class="nb-meta" id="nb-meta">
+              <span id="nb-meta-type">Type: Stencil</span>
+              <span id="nb-meta-aspect">Ratio: 1:1 (TRANSPARENT)</span>
+              <span id="nb-meta-size">Size: &mdash;</span>
+            </div>
+            <p class="nb-note" id="nb-post-note">Transparent assets preview on a checkerboard. Opaque 4K views, tiles, FX maps, and spray caps keep every pixel untouched.</p>
+          </div>
+
+          <div class="nb-card tar">
+            <p class="nb-step">Offline CLI command (never includes your key)</p>
+            <p class="small">Run privately in your terminal with <code>--ask-key</code> so nothing touches shell history.</p>
+            <pre class="nb-cli-box" id="nb-cli"></pre>
+            <div class="nb-actions">
+              <button type="button" class="button sun" id="nb-copy-cli">Copy CLI command</button>
+              <button type="button" class="button light" id="nb-copy-prompt">Copy full prompt</button>
+            </div>
+            <p class="nb-note" id="nb-copy-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="nb-card sun">
+            <h3>Compiled IQ100 prompt</h3>
+            <p class="small">Matches <code>scripts/gemini_asset_gen.py</code> word-for-word.</p>
+            <pre class="nb-prompt-box" id="nb-full-prompt"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIBRARY & ORGANIZER -->
+      <div id="tab-library" class="nb-org" hidden>
+        <aside class="nb-side">
+          <h3>Smart views</h3>
+          <div class="nb-col-list" id="nb-smart-views"></div>
+          <h3>My collections</h3>
+          <div class="nb-col-list" id="nb-col-list"></div>
+          <div class="nb-col-add">
+            <input id="nb-new-col" type="text" maxlength="40" placeholder="New folder name...">
+            <button type="button" class="nb-btn-sm teal" id="nb-add-col">Add</button>
+          </div>
+          <div class="nb-actions" style="margin-top:10px;">
+            <button type="button" class="nb-btn-sm" id="nb-rename-col">Rename</button>
+            <button type="button" class="nb-btn-sm danger" id="nb-delete-col">Delete</button>
+          </div>
+          <hr style="border:0; border-top:2px solid var(--tar); margin:14px 0;">
+          <div style="display:grid; gap:6px;">
+            <button type="button" class="nb-btn-sm" id="nb-export-lib">Export Library JSON</button>
+            <label class="nb-btn-sm" for="nb-import-lib" style="text-align:center; cursor:pointer;">Import Library JSON</label>
+            <input id="nb-import-lib" type="file" accept="application/json,.json" hidden>
+            <button type="button" class="nb-btn-sm danger" id="nb-clear-lib">Clear local library</button>
+          </div>
+          <p class="nb-hint" style="margin-top:8px;">Stored strictly in local IndexedDB on this browser. API keys are stripped before saving or exporting.</p>
+        </aside>
+
+        <div>
+          <div class="nb-org-bar">
+            <input id="nb-lib-search" type="search" placeholder="Search title, prompt, tag, file..." style="flex:1; min-width:170px;">
+            <select id="nb-lib-type" aria-label="Filter by asset type">
+              <option value="all">All types</option>
+              <option value="template">Stencil</option>
+              <option value="prop">Prop cutout</option>
+              <option value="location">4K view</option>
+              <option value="surface">Wall surface</option>
+              <option value="fx">FX map</option>
+              <option value="cap">Spray cap</option>
+            </select>
+            <select id="nb-lib-sort" aria-label="Sort items">
+              <option value="order">Custom order</option>
+              <option value="newest">Newest first</option>
+              <option value="score">Highest IQ100 score</option>
+              <option value="name">Title A-Z</option>
+            </select>
+            <button type="button" class="nb-btn-sm teal" id="nb-copy-col-cli">Copy folder CLI batch</button>
+          </div>
+          <p class="nb-status" id="nb-lib-status" role="status" aria-live="polite" style="margin:0 0 12px;">Showing your local library.</p>
+          <div class="nb-org-grid" id="nb-org-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PACK BUILDER & HISTORY -->
+      <div id="tab-pack" hidden>
+        <div class="nb-card sun">
+          <p class="nb-step">Burner School HD Pack Blueprint</p>
+          <h2>Organize &amp; export directly into <code>assets/graffiti/</code> folders</h2>
+          <p class="small">Exports a clean JSON blueprint matching <code>scripts/gemini_asset_gen.py batch-library --json ... --ask-key</code>. Never contains API keys.</p>
+          <div class="nb-actions">
+            <button type="button" class="button nb-primary" id="nb-export-blueprint">Download pack-blueprint.json</button>
+            <button type="button" class="button" id="nb-copy-batch-cmd">Copy batch-library CLI command</button>
+          </div>
+          <pre class="nb-cli-box" id="nb-batch-cmd">python3 scripts/gemini_asset_gen.py batch-library --json pack-blueprint.json --out-dir work/graffiti/assets --ask-key</pre>
+        </div>
+
+        <div class="nb-card">
+          <h3>Active collection folder preview</h3>
+          <div class="nb-tree-grid" id="nb-pack-tree"></div>
+        </div>
+
+        <div class="nb-card paper">
+          <h3>Prompt history (last 20 compiled)</h3>
+          <p class="small">Click any previous prompt to restore it straight into the composer.</p>
+          <div class="nb-hist-list" id="nb-hist-list"></div>
+        </div>
+
+        <div class="nb-card">
+          <h3>Loading custom assets onto Oculus Go</h3>
+          <p class="small">Copy transparent stencil PNGs directly to <code>Android/data/com.burnerschool.vr/files/Templates</code> over USB, then open <strong>TEMPLATES &rarr; MY LOCAL</strong> inside Burner School HD. Full 4K packs compile with <code>scripts/graffiti_modules.py</code> and keep zero <code>INTERNET</code> permission on the headset.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in three">
+      <div class="card">
+        <h3>Strict HD-only gate</h3>
+        <p>Verified purely in-browser via SHA-256 against <code>app/version.json</code>. Free SD APKs cannot unlock this studio, and your HD file never leaves your computer.</p>
+      </div>
+      <div class="card">
+        <h3>Direct canvas cutouts</h3>
+        <p>Props run iterative border flood-fill alpha (<code>threshold = 240</code>). Stencils run paper key-out with an 8 px clear margin when ink touches the edge.</p>
+      </div>
+      <div class="card">
+        <h3>Strict Google v1beta guard</h3>
+        <p>Every request is allowlisted to Google&rsquo;s <code>v1beta</code> generateContent endpoint with redirects blocked, credentials omitted, and zero analytics.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="nb-dialog" id="nb-edit-dialog">
+  <div class="nb-dialog-head">
+    <strong>Edit Library Item</strong>
+    <button type="button" class="nb-btn-sm" id="nb-edit-close">Close</button>
+  </div>
+  <div class="nb-dialog-body">
+    <div class="nb-field"><label for="nb-ed-title">Title</label><input id="nb-ed-title" type="text" maxlength="100"></div>
+    <div class="nb-row">
+      <div class="nb-field"><label for="nb-ed-file">Filename (.png)</label><input id="nb-ed-file" type="text" maxlength="120"></div>
+      <div class="nb-field"><label for="nb-ed-col">Collection</label><select id="nb-ed-col"></select></div>
+    </div>
+    <div class="nb-field"><label for="nb-ed-tags">Tags (comma-separated)</label><input id="nb-ed-tags" type="text" maxlength="200"></div>
+    <div class="nb-field"><label for="nb-ed-notes">Notes</label><textarea id="nb-ed-notes" maxlength="1000" style="min-height:68px;"></textarea></div>
+    <div class="nb-actions">
+      <button type="button" class="button nb-primary" id="nb-ed-save">Save changes</button>
+      <button type="button" class="button light" id="nb-ed-remix">Open in Composer</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <p>Paint in here as much as you like. Outside, only where you have permission.</p>
+  <p><a href="index.html">Home</a> &middot; <a href="install.html">Install</a> &middot; <a href="support.html">Controls and help</a> &middot; <a href="privacy.html">Privacy</a></p>
+</footer>
+<script src="nano-banana.js?v=83fd05d3"></script>
+</body>
+</html>
