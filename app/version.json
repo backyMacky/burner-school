@@ -1,1 +1,28 @@
-{"version": "0.9.4", "size": 94145578, "sha256": "588ec019ae216afb98d8920dd67c1cae71aac65d48d0348ad34ed96773c472bc", "hdSizeBytes": 180419626, "hdSha256": "db251c8f0eed14887fe07328aad7ede2d91d065b7ef844f53d3b20824a05744d"}
+{
+  "version": "0.9.4",
+  "size": 94145578,
+  "sha256": "588ec019ae216afb98d8920dd67c1cae71aac65d48d0348ad34ed96773c472bc",
+  "hdSizeBytes": 180419626,
+  "hdSha256": "db251c8f0eed14887fe07328aad7ede2d91d065b7ef844f53d3b20824a05744d",
+  "hdZips": [
+    {
+      "version": "0.9.4",
+      "size": 180421128,
+      "sha256": "b30566941100bcbfba4351917dfaed0434fb8b5c603ebd51fe94bb0624f93489"
+    }
+  ],
+  "allowedHd": [
+    {
+      "version": "2.1.1-hd",
+      "size": 352298428,
+      "sha256": "6bec7c5f6808bdfbc95b8d62f7e216d193614a50a9c625459dcddde9b993107d"
+    }
+  ],
+  "knownSd": [
+    {
+      "version": "2.1.1-std",
+      "size": 91211021,
+      "sha256": "5e95057c910cc0a266d82d1e2280384e977494221b399b79aee0f5cc5162f2a1"
+    }
+  ]
+}
